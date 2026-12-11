@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Xuân Của Chúng Ta • Cuộn Phim Kỷ Niệm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                        handwriting: ['Dancing Script', 'cursive'],
+                        eventTitle: ['Dancing Script', 'cursive'],
+                    },
+                    colors: {
+                        cinema: {
+                            bg: '#120f0d',
+                            card: '#1d1815',
+                            paper: '#f5efe6',
+                            ink: '#231c17',
+                            gold: '#e5a93c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #120f0d;
+            color: #f5efe6;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .select-text {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .film-sprockets-top,
+        .film-sprockets-bottom {
+            height: 22px;
+            background-image: repeating-linear-gradient(
+                to right,
+                transparent 0px,
+                transparent 10px,
+                #e5a93c 10px,
+                #e5a93c 22px,
+                transparent 22px,
+                transparent 36px
+            );
+            opacity: 0.28;
+        }
+        @keyframes dustFloat {
+            0% { transform: translateY(0px) translateX(0px) scale(0.8); opacity: 0; }
+            25% { opacity: 0.55; }
+            75% { opacity: 0.35; }
+            100% { transform: translateY(-90px) translateX(25px) scale(1.2); opacity: 0; }
+        }
+        .dust-particle {
+            position: absolute;
+            border-radius: 9999px;
+            background: #e5a93c;
+            pointer-events: none;
+            animation: dustFloat linear infinite;
+        }
+        .film-frame-card {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+        }
+        .film-frame-card.is-centered {
+            box-shadow: 0 25px 65px -10px rgba(229, 169, 60, 0.28), 0 0 0 1px rgba(229, 169, 60, 0.45);
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-disc {
+            animation: spinSlow 8s linear infinite;
+        }
+        .paused-spin {
+            animation-play-state: paused;
+        }
+        @keyframes eqBounce {
+            0%, 100% { transform: scaleY(0.28); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar {
+            transform-origin: bottom;
+            transform: scaleY(0.28);
+        }
+        .eq-playing .eq-bar {
+            animation: eqBounce 0.9s ease-in-out infinite;
+        }
+        .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+        .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+        .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.54s; }
+        input[type="range"].cinema-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"].cinema-slider::-webkit-slider-runnable-track {
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.18);
+        }
+        input[type="range"].cinema-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            background: #e5a93c;
+            margin-top: -4px;
+            box-shadow: 0 0 8px rgba(229, 169, 60, 0.7);
+        }
+        .polaroid-3d-stage {
+            perspective: 1100px;
+            touch-action: pan-y;
+        }
+        .polaroid-3d-card {
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+            will-change: transform, opacity;
+        }
+        @keyframes polaroidFlyOut {
+            0% {
+                transform: translate3d(0px, 0px, 24px) rotateZ(0deg) scale(1);
+                opacity: 1;
+            }
+            45% {
+                transform: translate3d(135%, -14%, 60px) rotateZ(18deg) scale(1.04);
+                opacity: 0.92;
+            }
+            100% {
+                transform: translate3d(165%, -20%, 40px) rotateZ(24deg) scale(0.95);
+                opacity: 0;
+            }
+        }
+        .polaroid-shuffling-out {
+            animation: polaroidFlyOut 0.68s cubic-bezier(0.32, 0.72, 0, 1) forwards !important;
+            z-index: 45 !important;
+            pointer-events: none;
+        }
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-9px); }
+            40% { transform: translateX(9px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .shake-error {
+            animation: shakeError 0.42s ease-in-out;
+            border-color: #f43f5e !important;
+        }
+        @keyframes vaultUnlockGlow {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(229, 169, 60, 0);
+                border-color: rgba(229, 169, 60, 0.45);
+            }
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 0 45px rgba(229, 169, 60, 0.75);
+                border-color: #e5a93c;
+            }
+            100% {
+                transform: scale(0.96);
+                opacity: 0;
+                box-shadow: 0 0 70px rgba(229, 169, 60, 0.9);
+            }
+        }
+        .vault-unlocking {
+            animation: vaultUnlockGlow 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+        }
+        @keyframes secretPhotoReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(12px);
+                filter: blur(8px) brightness(1.35);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0) brightness(1);
+            }
+        }
+        .secret-photo-animate {
+            animation: secretPhotoReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .secret-vault-backdrop {
+            background: radial-gradient(circle at center, rgba(66, 46, 14, 0.55) 0%, rgba(10, 8, 6, 0.96) 75%) !important;
+        }
+        .letter-paper {
+            background-color: #f7f0e2;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 31px,
+                rgba(139, 92, 42, 0.14) 31px,
+                rgba(139, 92, 42, 0.14) 32px
+            );
+        }
+    </style>
+</head>
+<body class="bg-cinema-bg text-cinema-paper antialiased selection:bg-cinema-gold selection:text-cinema-bg">
+
+    <audio id="bg-music" loop preload="auto"></audio>
+
+    <div id="dust-container" class="fixed inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+    <!-- MÀN HÌNH CHÀO MỪNG (COVER) -->
+    <section id="cover-screen" class="fixed inset-0 z-40 flex items-center justify-center transition-all duration-1000 ease-out overflow-hidden">
+        <img id="cover-bg-img" src="1790944043107_481331640275421601_480919489076382627_48724c58210d53e2f85ad24156403602.jpg" alt="Ảnh kỷ niệm nhóm" onerror="this.src='https://placehold.co/1600x900/1d1815/e5a93c?text=Thanh+Xuan+Cua+Chung+Ta'" class="absolute inset-0 w-full h-full object-cover object-center scale-105 filter brightness-[0.42] contrast-[1.08]">
+        <div class="absolute inset-0 bg-gradient-to-t from-cinema-bg via-black/45 to-black/70"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-cinema-gold/40 text-cinema-gold text-xs sm:text-sm tracking-widest uppercase mb-6">
+                <i class="fa-solid fa-film"></i>
+                <span id="cover-year-badge"> • NHÓM 6 NGƯỜI BẠN</span>
+            </div>
+
+            <h1 id="cover-title" class="font-serif text-5xl sm:text-7xl font-bold tracking-tight text-white drop-shadow-2xl mb-3">
+                Thanh Xuân Của Chúng Ta
+            </h1>
+
+            <p id="cover-subtitle" class="font-handwriting text-2xl sm:text-4xl text-cinema-gold mb-6 drop-shadow">
+                6 mảnh ghép rực rỡ dưới bầu trời năm ấy
+            </p>
+
+            <p id="cover-desc" class="text-stone-200/90 text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-9 font-light">
+                Có những ngày nắng sân trường, những tiếng cười giòn tan không dứt và 6 con người đã cùng nhau viết nên những trang nhật ký đẹp nhất tuổi học trò.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="start-film-btn" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-amber-500 via-cinema-gold to-amber-400 text-cinema-bg font-semibold text-base sm:text-lg shadow-[0_0_35px_rgba(229,169,60,0.45)] hover:shadow-[0_0_50px_rgba(229,169,60,0.75)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                    <span>Bắt đầu cuộn phim</span>
+                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                </button>
+                <button id="cover-login-btn" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-cinema-gold/45 text-cinema-gold font-semibold text-sm transition-all cursor-pointer">
+                    <i class="fa-solid fa-user-lock"></i>
+                    <span id="cover-login-label">Đăng nhập thành viên</span>
+                </button>
+                <button id="cover-edit-btn" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-stone-100 font-semibold text-sm transition-all cursor-pointer">
+                    <i class="fa-solid fa-pen-to-square text-cinema-gold"></i>
+                    <span>Chỉnh sửa</span>
+                </button>
+            </div>
+
+            <p class="mt-5 text-xs text-stone-300/80 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-volume-high text-cinema-gold"></i>
+                <span>Nhạc nền sẽ tự động phát khi cuộn phim bắt đầu</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- THANH ĐIỀU HƯỚNG TRÊN CÙNG -->
+    <header id="top-cinema-bar" class="fixed top-0 left-0 right-0 z-30 bg-cinema-bg/85 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-3 flex items-center justify-between transition-opacity duration-700 opacity-0 pointer-events-none">
+        <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-cinema-gold animate-pulse"></span>
+            <span class="font-serif font-bold text-lg sm:text-xl tracking-wide text-white">Thanh Xuân Của Chúng Ta</span>
+            <span id="firebase-live-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-stone-900/80 border border-stone-700 text-[10px] font-mono text-stone-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-stone-500"></span>
+                <span>CHƯA NỐI FIREBASE</span>
+            </span>
+        </div>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm text-stone-300">
+            <button data-jump="intro" class="jump-btn hover:text-cinema-gold transition-colors cursor-pointer">Mở đầu</button>
+            <button data-jump="members" class="jump-btn hover:text-cinema-gold transition-colors cursor-pointer">6 Thành viên</button>
+            <button data-jump="timeline" class="jump-btn hover:text-cinema-gold transition-colors cursor-pointer">Khoảnh khắc</button>
+        </nav>
+
+        <div class="flex items-center gap-2">
+            <div id="current-scene-indicator" class="hidden xl:block text-xs font-mono text-cinema-gold bg-cinema-gold/10 border border-cinema-gold/30 px-3 py-1 rounded-full">
+                ĐANG CHIẾU: MỞ MÀN CUỘN PHIM
+            </div>
+            <button id="member-auth-btn" title="Đăng nhập tài khoản 6 thành viên" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-cinema-gold/25 text-stone-200 border border-white/20 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                <i id="member-auth-icon" class="fa-solid fa-user-circle text-cinema-gold"></i>
+                <span id="member-auth-label">Đăng nhập</span>
+            </button>
+            <button id="open-content-editor-btn" title="Chỉnh sửa nội dung trên web" class="px-3 py-1.5 rounded-full bg-cinema-gold/15 hover:bg-cinema-gold text-cinema-gold hover:text-cinema-bg border border-cinema-gold/40 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span class="hidden sm:inline">Chỉnh sửa</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- SÂN KHẤU CUỘN PHIM NGANG LIÊN TỤC -->
+    <main id="film-viewport" class="relative w-screen h-screen overflow-x-auto overflow-y-hidden no-scrollbar flex flex-col justify-center pt-14 pb-24">
+        <div class="film-sprockets-top w-max min-w-full mb-3 shrink-0"></div>
+
+        <div id="film-frames-track" class="flex items-stretch gap-6 sm:gap-8 px-6 sm:px-12 w-max my-auto"></div>
+
+        <div class="film-sprockets-bottom w-max min-w-full mt-3 shrink-0"></div>
+    </main>
+
+    <!-- BẢNG ĐIỀU KHIỂN NHẠC & TỐC ĐỘ CUỘN PHIM -->
+    <div id="cinema-controls" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[95vw] max-w-3xl bg-cinema-card/95 backdrop-blur-xl border border-white/15 rounded-2xl sm:rounded-full px-3 sm:px-5 py-2.5 shadow-[0_15px_45px_rgba(0,0,0,0.75)] flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-4 transition-opacity duration-700 opacity-0 pointer-events-none">
+
+        <div class="flex items-center gap-2 text-xs font-mono text-stone-300 shrink-0">
+            <i class="fa-solid fa-film text-cinema-gold"></i>
+            <span id="scroll-percent" class="text-cinema-gold font-bold w-9">0%</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 flex-1 min-w-[140px]">
+            <button id="toggle-music-btn" title="Bật / Tắt nhạc nền" class="w-9 h-9 rounded-full bg-cinema-gold/15 hover:bg-cinema-gold/25 border border-cinema-gold/40 flex items-center justify-center text-cinema-gold shrink-0 transition-colors cursor-pointer">
+                <i id="music-disc-icon" class="fa-solid fa-compact-disc text-base spin-disc"></i>
+            </button>
+
+            <div id="eq-visualizer" class="eq-playing flex items-end gap-[2px] h-4 w-5 shrink-0" aria-hidden="true">
+                <span class="eq-bar w-[3px] h-full bg-cinema-gold rounded-full"></span>
+                <span class="eq-bar w-[3px] h-full bg-cinema-gold rounded-full"></span>
+                <span class="eq-bar w-[3px] h-full bg-cinema-gold rounded-full"></span>
+                <span class="eq-bar w-[3px] h-full bg-cinema-gold rounded-full"></span>
+            </div>
+
+            <div class="truncate hidden sm:block max-w-[165px]">
+                <div class="text-[10px] text-cinema-gold uppercase tracking-wider font-semibold flex items-center gap-1.5">
+                    <span id="music-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="music-status-text">Đang phát nhạc</span>
+                </div>
+                <p id="music-title-display" class="text-xs text-stone-300 truncate">Giai điệu thanh xuân</p>
+                <input id="music-seek-bar" type="range" min="0" max="100" value="0" title="Tua nhạc" class="cinema-slider w-full mt-1 block">
+            </div>
+
+            <div class="hidden lg:flex items-center gap-1.5 pl-1">
+                <i id="volume-icon" class="fa-solid fa-volume-high text-xs text-stone-400 w-3.5"></i>
+                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.85" title="Âm lượng" class="cinema-slider w-16">
+            </div>
+        </div>
+
+        <div class="flex items-center bg-stone-900/90 border border-stone-700/70 rounded-full p-1 text-[11px] sm:text-xs shrink-0">
+            <button data-speed="45" class="speed-btn px-2.5 py-1 rounded-full text-stone-400 hover:text-white transition-colors cursor-pointer">Chậm</button>
+            <button data-speed="80" class="speed-btn px-2.5 py-1 rounded-full bg-cinema-gold text-cinema-bg font-bold transition-colors cursor-pointer">Vừa</button>
+            <button data-speed="135" class="speed-btn px-2.5 py-1 rounded-full text-stone-400 hover:text-white transition-colors cursor-pointer">Nhanh</button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+            <button id="toggle-autoscroll-btn" title="Phím tắt: Space" class="px-3.5 sm:px-4 py-2 rounded-full bg-cinema-gold text-cinema-bg font-semibold text-xs sm:text-sm flex items-center gap-1.5 hover:bg-amber-400 transition-colors cursor-pointer">
+                <i id="autoscroll-icon" class="fa-solid fa-pause"></i>
+                <span id="autoscroll-label">Tạm dừng</span>
+            </button>
+            <button id="replay-btn" title="Về lại cảnh mở đầu" class="w-9 h-9 rounded-full bg-stone-800 text-stone-300 hover:text-white hover:bg-stone-700 flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-rotate-left text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- HỘP THOẠI ĐĂNG NHẬP TÀI KHOẢN 6 THÀNH VIÊN -->
+    <div id="member-login-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300 select-text">
+        <div id="member-login-box" class="w-full max-w-sm bg-cinema-card border border-cinema-gold/45 rounded-2xl p-6 shadow-2xl relative">
+            <button id="close-member-login-btn" title="Đóng" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-cinema-gold text-stone-300 hover:text-cinema-bg flex items-center justify-center text-sm transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-cinema-gold/15 border border-cinema-gold/40 flex items-center justify-center text-cinema-gold text-xl">
+                <i class="fa-solid fa-id-badge"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white text-center mb-1">Tài Khoản Thành Viên</h3>
+            <p class="text-xs text-stone-400 text-center mb-4">Đăng nhập đúng tài khoản của bạn để chỉnh sửa trang ẩn &amp; viết tâm thư riêng</p>
+
+            <div id="logged-in-account-panel" class="hidden space-y-3 text-center">
+                <div class="p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40">
+                    <p class="text-[11px] font-mono text-emerald-400 uppercase">Đang đăng nhập tài khoản</p>
+                    <p id="logged-in-name-display" class="font-serif text-lg font-bold text-white mt-0.5"></p>
+                </div>
+                <button id="open-my-vault-direct-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-cinema-gold text-cinema-bg font-bold text-sm hover:brightness-110 transition-all cursor-pointer">
+                    <i class="fa-solid fa-folder-open mr-1.5"></i> Mở trang ẩn &amp; tâm thư của <span id="logged-in-nick-display"></span>
+                </button>
+
+                <div class="p-3 rounded-xl bg-stone-900/90 border border-stone-700/80 text-left space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-mono text-cinema-gold uppercase font-bold"><i class="fa-solid fa-key mr-1"></i>Đổi mã PIN tài khoản</span>
+                        <span id="current-pin-hint" class="text-[11px] font-mono text-stone-400"></span>
+                    </div>
+                    <input id="change-pin-current-input" type="password" autocomplete="off" placeholder="Mã PIN hiện tại..." class="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 focus:border-cinema-gold focus:outline-none text-white font-mono text-xs">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="change-pin-new-input" type="password" autocomplete="off" placeholder="Mã PIN mới..." class="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 focus:border-cinema-gold focus:outline-none text-white font-mono text-xs">
+                        <input id="change-pin-confirm-input" type="password" autocomplete="off" placeholder="Nhập lại PIN mới..." class="w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-700 focus:border-cinema-gold focus:outline-none text-white font-mono text-xs">
+                    </div>
+                    <p id="change-pin-status" class="text-xs min-h-[16px] text-center"></p>
+                    <button id="change-pin-submit-btn" type="button" class="w-full py-2 rounded-lg bg-cinema-gold/20 hover:bg-cinema-gold text-cinema-gold hover:text-cinema-bg border border-cinema-gold/40 font-bold text-xs transition-colors cursor-pointer">
+                        <i class="fa-solid fa-check mr-1"></i> Cập nhật mã PIN mới
+                    </button>
+                </div>
+
+                <button id="member-logout-btn" class="w-full py-2 rounded-xl bg-rose-950/75 hover:bg-rose-900 text-rose-200 border border-rose-700/50 text-xs font-semibold transition-colors cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket mr-1"></i> Đăng xuất tài khoản
+                </button>
+            </div>
+
+            <div id="member-login-form" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-mono text-stone-400 mb-1">CHỌN TÀI KHOẢN (6 THÀNH VIÊN)</label>
+                    <select id="login-member-select" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-stone-700 focus:border-cinema-gold focus:outline-none text-white text-sm">
+                        <option value="KEN">KEN — Lê Anh Quân</option>
+                        <option value="TÉT">TÉT — Trần Lan Anh</option>
+                        <option value="BI">BI — Nguyễn Tiến Đức</option>
+                        <option value="TÔM">TÔM — Trương Thăng Long</option>
+                        <option value="NHÍM">NHÍM — Lê Thị Hoài Vy</option>
+                        <option value="TÉP">TÉP — Nguyễn Thị Cẩm Tú</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-mono text-stone-400 mb-1">MẬT KHẨU TÀI KHOẢN</label>
+                    <input id="login-member-password" type="password" autocomplete="off" placeholder="Nhập mật khẩu thành viên..." class="w-full px-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700 focus:border-cinema-gold focus:outline-none text-center text-white font-mono tracking-widest text-base">
+                </div>
+                <p id="member-login-error" class="text-xs text-rose-400 text-center min-h-[16px]"></p>
+                <button id="member-login-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-cinema-gold text-cinema-bg font-bold text-sm hover:brightness-110 transition-all cursor-pointer">
+                    Đăng nhập ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRÌNH CHỈNH SỬA NỘI DUNG TRÊN WEB -->
+    <div id="content-editor-modal" class="fixed inset-0 z-50 bg-black/88 backdrop-blur-md hidden items-center justify-center p-3 sm:p-5 opacity-0 transition-opacity duration-300 select-text">
+        <div class="w-full max-w-4xl bg-cinema-card border border-cinema-gold/45 rounded-2xl p-4 sm:p-6 shadow-2xl relative h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-stone-700/80 pb-3.5 mb-3">
+                <div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-cinema-gold"></i>
+                        <span>Chỉnh Sửa Nội Dung Web</span>
+                    </h3>
+                    <p id="editor-sub-info" class="text-xs text-stone-400 mt-0.5">Chỉnh sửa chữ, ảnh, nhạc, sự kiện và trang ẩn của bạn</p>
+                </div>
+                <button id="close-editor-btn" title="Đóng (Esc)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-cinema-gold text-stone-300 hover:text-cinema-bg flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 bg-stone-900/90 p-1.5 rounded-xl border border-stone-800 mb-4 shrink-0">
+                <button data-editor-tab="cover" class="editor-tab-btn px-3 py-1.5 rounded-lg bg-cinema-gold text-cinema-bg font-bold text-xs transition-colors cursor-pointer">
+                    <i class="fa-solid fa-film mr-1"></i> Trang bìa &amp; Nhạc
+                </button>
+                <button data-editor-tab="members" class="editor-tab-btn px-3 py-1.5 rounded-lg text-stone-300 hover:text-white text-xs font-medium transition-colors cursor-pointer">
+                    <i class="fa-solid fa-users mr-1"></i> Thành viên
+                </button>
+                <button data-editor-tab="timeline" class="editor-tab-btn px-3 py-1.5 rounded-lg text-stone-300 hover:text-white text-xs font-medium transition-colors cursor-pointer">
+                    <i class="fa-solid fa-images mr-1"></i> Dòng thời gian
+                </button>
+                <button data-editor-tab="vaults" class="editor-tab-btn px-3 py-1.5 rounded-lg text-stone-300 hover:text-white text-xs font-medium transition-colors cursor-pointer">
+                    <i class="fa-solid fa-key mr-1"></i> Trang ẩn &amp; Tâm thư của tôi
+                </button>
+            </div>
+
+            <div id="editor-body" class="flex-1 overflow-y-auto pr-1 space-y-4"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-stone-700/80 pt-3.5 mt-3 shrink-0">
+                <div class="flex items-center gap-2">
+                    <button id="copy-full-config-btn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-cinema-gold border border-cinema-gold/40 text-xs font-semibold transition-colors cursor-pointer">
+                        <i class="fa-solid fa-code mr-1"></i> Sao chép CONFIG
+                    </button>
+                </div>
+                <span id="editor-status-msg" class="text-xs text-emerald-400 font-medium"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HỘP THOẠI NHẬP MÃ PIN CHO GÓC ẢNH ẨN -->
+    <div id="pin-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div id="pin-box" class="w-full max-w-sm bg-cinema-card border border-cinema-gold/40 rounded-2xl p-6 text-center shadow-2xl relative transition-all">
+            <button id="close-pin-btn" title="Đóng" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-cinema-gold text-stone-300 hover:text-cinema-bg flex items-center justify-center text-sm transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="pin-lock-icon-wrap" class="w-12 h-12 mx-auto mb-3 rounded-full bg-cinema-gold/15 border border-cinema-gold/40 flex items-center justify-center text-cinema-gold text-xl transition-all duration-300">
+                <i id="pin-lock-icon" class="fa-solid fa-lock"></i>
+            </div>
+            <h3 id="pin-modal-heading" class="font-serif text-2xl font-bold text-white mb-1">Góc Bí Mật</h3>
+            <p class="text-xs text-stone-400 mb-4">Trang ẩn đang ở chế độ riêng tư — nhập mã PIN để mở khóa</p>
+            <input id="pin-input" type="password" autocomplete="off" placeholder="Nhập mã PIN..." class="w-full px-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700 focus:border-cinema-gold focus:outline-none text-center text-white font-mono tracking-widest text-base mb-2">
+            <p id="pin-error" class="text-xs text-rose-400 min-h-[18px] mb-3"></p>
+            <button id="pin-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-cinema-gold text-cinema-bg font-bold text-sm hover:brightness-110 transition-all cursor-pointer">
+                Mở khóa trang ẩn
+            </button>
+        </div>
+    </div>
+
+    <!-- HỘP THOẠI XEM ẢNH TOÀN MÀN HÌNH & TRANG ẨN (CÓ 2 TRANG: KHO ẢNH & TÂM THƯ NHÓM) -->
+    <div id="photo-modal" class="fixed inset-0 z-50 bg-black/92 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8 opacity-0 transition-opacity duration-300 select-text">
+        <button id="close-modal-btn" title="Đóng (Esc)" class="absolute top-5 right-5 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-cinema-gold text-white hover:text-cinema-bg flex items-center justify-center text-lg transition-colors cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="vault-subpage-bar" class="hidden absolute top-5 left-1/2 -translate-x-1/2 z-20 items-center gap-1.5 bg-stone-900/90 border border-cinema-gold/45 p-1 rounded-full backdrop-blur-md shadow-xl">
+            <button id="vault-page-photos-btn" class="px-3.5 py-1.5 rounded-full bg-cinema-gold text-cinema-bg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer">
+                <i class="fa-solid fa-images"></i>
+                <span>Trang 1: Kho Ảnh</span>
+            </button>
+            <button id="vault-page-letter-btn" class="px-3.5 py-1.5 rounded-full text-stone-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <span>Trang 2: Tâm Thư Gửi Nhóm</span>
+            </button>
+        </div>
+
+        <button id="modal-prev-btn" title="Ảnh trước (←)" class="hidden absolute left-3 sm:left-8 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-cinema-gold text-white hover:text-cinema-bg items-center justify-center text-lg transition-colors cursor-pointer">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button id="modal-next-btn" title="Ảnh tiếp theo (→)" class="hidden absolute right-3 sm:right-8 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-cinema-gold text-white hover:text-cinema-bg items-center justify-center text-lg transition-colors cursor-pointer">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div id="modal-photos-view" class="max-w-4xl w-full flex flex-col items-center text-center">
+            <div class="relative inline-block">
+                <img id="modal-img" src="" alt="Phóng to kỷ niệm" class="max-h-[54vh] sm:max-h-[58vh] w-auto rounded-xl border-4 border-cinema-paper shadow-2xl object-contain bg-stone-900 transition-all duration-300">
+                <span id="modal-counter" class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/75 text-cinema-gold font-mono text-xs border border-cinema-gold/40">1 / 7</span>
+            </div>
+
+            <div id="modal-thumbnails" class="hidden mt-3.5 items-center justify-center gap-2 max-w-full overflow-x-auto no-scrollbar py-1 px-2"></div>
+
+            <span id="modal-badge" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cinema-gold/20 border border-cinema-gold/40 text-cinema-gold text-xs font-semibold"></span>
+            <h3 id="modal-title" class="mt-1.5 font-serif text-2xl sm:text-3xl font-bold text-white"></h3>
+            <p id="modal-desc" class="mt-1 text-stone-300 text-xs sm:text-sm max-w-2xl leading-relaxed italic"></p>
+
+            <button id="vault-owner-quick-edit-btn" class="hidden mt-3 px-4 py-1.5 rounded-full bg-cinema-gold/20 hover:bg-cinema-gold text-cinema-gold hover:text-cinema-bg border border-cinema-gold/50 text-xs font-semibold items-center gap-1.5 transition-colors cursor-pointer">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span id="vault-quick-edit-label">Chỉnh sửa trang ẩn</span>
+            </button>
+        </div>
+
+        <div id="modal-letter-view" class="hidden max-w-2xl w-full mt-12 sm:mt-10 flex-col items-center">
+            <div class="w-full letter-paper text-cinema-ink rounded-2xl p-6 sm:p-9 shadow-[0_20px_60px_rgba(0,0,0,0.85)] border-2 border-amber-700/40 relative max-h-[76vh] overflow-y-auto">
+                <div class="flex items-center justify-between border-b border-amber-800/25 pb-3 mb-4">
+                    <div>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-amber-800 font-bold">LÁ THƯ GỬI THANH XUÂN • SECRET LETTER</span>
+                        <h3 id="letter-view-title" class="font-serif text-2xl sm:text-3xl font-bold text-cinema-ink mt-0.5">Tâm Thư Gửi Cả Nhóm</h3>
+                    </div>
+                    <i class="fa-solid fa-feather-pointed text-2xl text-amber-800/70"></i>
+                </div>
+
+                <div id="letter-read-box">
+                    <p id="letter-content-display" class="font-handwriting text-2xl sm:text-[27px] text-stone-800 whitespace-pre-line leading-relaxed min-h-[160px]"></p>
+                    <div class="mt-6 pt-3 border-t border-amber-800/20 flex items-center justify-between">
+                        <span id="letter-signature-display" class="font-eventTitle text-2xl font-bold text-amber-900"></span>
+                        <button id="toggle-edit-letter-btn" class="hidden px-3.5 py-1.5 rounded-full bg-amber-900 text-cinema-paper hover:bg-amber-800 text-xs font-sans font-semibold items-center gap-1.5 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-pen"></i>
+                            <span>Viết / Sửa tâm thư</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="letter-edit-box" class="hidden space-y-3 font-sans">
+                    <div>
+                        <label class="block text-[11px] font-mono text-amber-900 font-bold mb-1">TIÊU ĐỀ LÁ THƯ</label>
+                        <input id="letter-title-input" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-amber-800/35 text-cinema-ink text-sm font-semibold focus:border-amber-700 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono text-amber-900 font-bold mb-1">NỘI DUNG TÂM THƯ GỬI NHÓM</label>
+                        <textarea id="letter-body-input" rows="7" placeholder="Viết những điều muốn nhắn nhủ đến 5 người bạn còn lại..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-amber-800/35 text-cinema-ink text-sm leading-relaxed focus:border-amber-700 focus:outline-none"></textarea>
+                    </div>
+                    <div class="flex items-center justify-end gap-2 pt-1">
+                        <button id="cancel-edit-letter-btn" class="px-4 py-2 rounded-xl bg-stone-300 hover:bg-stone-400 text-stone-800 text-xs font-semibold cursor-pointer">Hủy</button>
+                        <button id="save-letter-btn" class="px-5 py-2 rounded-xl bg-amber-900 hover:bg-amber-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Lưu tâm thư</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const FIREBASE_DATABASE_URL = "https://thanh-cuan-cua-chung-ta-default-rtdb.firebaseio.com/";
+
+        // Chế độ quyền truy cập trang ẩn:
+        // "view"    : Cho người khác xem (mở tự do, không cần PIN)
+        // "private" : Không cho người khác xem (khóa bằng mã PIN của tài khoản)
+        // "edit"    : Cho người khác xem và chỉnh sửa (mở tự do + người khác cũng sửa được)
+        const CONFIG = {
+            MUSIC_URL: "Where'd All The Time Go - Dr. Dog - symphoniaix.mp3",
+            musicTitle: "Giai Điệu Thanh Xuân - Kỷ Niệm Trường Cũ",
+
+            MEMBER_ACCOUNTS: {
+                "KEN":  { username: "KEN",  password: "1111", fullName: "LÊ ANH QUÂN" },
+                "TÉT":  { username: "TÉT",  password: "2222", fullName: "TRẦN LAN ANH" },
+                "BI":   { username: "BI",   password: "0902102009", fullName: "NGUYỄN TIẾN ĐỨC" },
+                "TÔM":  { username: "TÔM",  password: "3333", fullName: "TRƯƠNG THĂNG LONG" },
+                "NHÍM": { username: "NHÍM", password: "4444", fullName: "LÊ THỊ HOÀI VY" },
+                "TÉP":  { username: "TÉP",  password: "5555", fullName: "NGUYỄN THỊ CẨM TÚ" }
+            },
+
+            BI_SECRET_PIN: "0902102009",
+            BI_SECRET_GALLERY: {
+                visibility: "private",
+                badge: "GÓC BÍ MẬT CỦA BI • VIP VAULT",
+                title: "Kho Lưu Trữ Cá Nhân",
+                description: "Lanh ơi a nhớ e.",
+                letterTitle: "Tâm Thư Của Bi Gửi Cả Nhóm",
+                letterContent: "Cảm ơn 5 đứa đã luôn ở bên cạnh từ những ngày đầu tiên còn bỡ ngỡ.\nDù sau này mỗi đứa có đi trên những con đường riêng, mong rằng chúng ta vẫn luôn giữ trọn những kỷ niệm đẹp nhất của tuổi thanh xuân này nhé!",
+                photos: [
+                    "1796654990260_481331640275421601_480919489076382627_30af8f0fb08df2b5232ffa69ccfa5b04.jpg",
+                    "1796829360099_481331640275421601_480919489076382627_5d11df28b911e05cb7f3d4f9437993d4.jpg",
+                    "1796829360502_481331640275421601_480919489076382627_8b1c8556b93e38cdab43640f666e8691.jpg",
+                    "1796830148421_481331640275421601_480919489076382627_abed3adbfa9d7cc1584726b91cea56b9.jpg",
+                    "1796830148611_481331640275421601_480919489076382627_dd7742c5fc6a988e10e5edb45603d56e.jpg",
+                    "1796830148840_481331640275421601_480919489076382627_16f80fba3d6a1bcd88664c7359e8641f.jpg",
+                    "1796829359749_481331640275421601_480919489076382627_3cdb13ecda9545f47695628068e3d9f2.jpg",
+                    "1796830149047_481331640275421601_480919489076382627_37d36a4620786857171d7193c83f3979.jpg"
+                ]
+            },
+
+            PHOTO_SECRET_VAULTS: {
+                "1796658809204_481331640275421601_480919489076382627_5b95185c5ca897bf10cd166b739f2726.jpg": {
+                    pin: "1234",
+                    badge: "KHOẢNH KHẮC BÍ MẬT • HIDDEN REEL",
+                    title: "Kho Ảnh Ẩn Sau Khung Hình",
+                    description: "Những khoảnh khắc bí mật được giấu sau buổi đi Date tập thể.",
+                    photos: [
+                        "1796901048703_481331640275421601_480919489076382627_8af02527a487971ff8646204c20d50cc.jpg"
+                    ]
+                }
+            },
+
+            SECRET_VAULTS: {
+                "KEN": {
+                    visibility: "view",
+                    badge: "GÓC BÍ MẬT CỦA KEN • VIP VAULT",
+                    title: "Kho Lưu Trữ Của Ken",
+                    description: "Góc kỷ niệm riêng của cây hài Lê Anh Quân.",
+                    letterTitle: "Tâm Thư Của Ken Gửi Nhóm",
+                    letterContent: "Tuy hay bị gọi là ốc sên nhưng đi đâu có đủ 6 đứa là vui nhất!\nCảm ơn cả nhóm vì đã luôn mang lại những trận cười không ngớt.",
+                    photos: [
+                        "1796901118580_481331640275421601_480919489076382627_4efd56e289f8ae4453d972f466b37dfb.jpg",
+                        "1796901118309_481331640275421601_480919489076382627_58f5c926877fbb9df0a2a946fcfb30bd.jpg",
+                        "1796901118022_481331640275421601_480919489076382627_8cb14be2dea6c58cb41b100209c50d0e.jpg",
+                        "1796901047880_481331640275421601_480919489076382627_251bd0d46e71f889776f15139410c9b2.jpg",
+                        "1796901048212_481331640275421601_480919489076382627_9d174d7463339c6bb18cc13eaec7f4b3.jpg"
+                    ]
+                },
+                "TÉT": {
+                    visibility: "view",
+                    badge: "GÓC BÍ MẬT CỦA TÉT • VIP VAULT",
+                    title: "Kho Lưu Trữ Của Tét",
+                    description: "Tổng hợp những dự án và khoảnh khắc riêng của Trần Lan Anh.",
+                    letterTitle: "Tâm Thư Của Tét Gửi Nhóm",
+                    letterContent: "Hứa với cả nhóm sẽ bớt lên dự án ma lại và đi chơi đầy đủ mọi kèo!\nYêu thương 5 mảnh ghép còn lại thật nhiều.",
+                    photos: [
+                        "1787387257983_6143990505279911756_g6568474495687564584_a66d54579d7b4a42353e19e49ec24629.jpg",
+                        "1796901049461_481331640275421601_480919489076382627_b7ab31aee65d20b4d0be915a2ba7d5d1.jpg"
+                    ]
+                },
+                "TÔM": {
+                    visibility: "view",
+                    badge: "GÓC BÍ MẬT CỦA TÔM • VIP VAULT",
+                    title: "Kho Lưu Trữ Của Tôm",
+                    description: "Kho lưu trữ cá nhân của Trương Thăng Long.",
+                    letterTitle: "Tâm Thư Của Tôm Gửi Nhóm",
+                    letterContent: "Cảm ơn mọi người đã luôn đồng hành cùng nhau qua biết bao kỷ niệm đáng nhớ.\nMong tình bạn của tụi mình sẽ mãi bền chặt như thế!",
+                    photos: [
+                        "1796901049978_481331640275421601_480919489076382627_57202ca57a26089345f92e75748f8484.jpg",
+                        "1796901049885_481331640275421601_480919489076382627_6094c5ac99fee9bd50f6551118dd8fe7.jpg",
+                        "1796901048919_481331640275421601_480919489076382627_abb66a732cf748f90ec830d4f60df120.jpg",
+                        "1796901048428_481331640275421601_480919489076382627_e945a121546e2a98952b3ebad430880e.jpg"
+                    ]
+                },
+                "NHÍM": {
+                    visibility: "view",
+                    badge: "GÓC BÍ MẬT CỦA NHÍM • VIP VAULT",
+                    title: "Kho Lưu Trữ Của Nhím",
+                    description: "Góc nhỏ dịu dàng của Lê Thị Hoài Vy.",
+                    letterTitle: "Tâm Thư Của Nhím Gửi Nhóm",
+                    letterContent: "Mỗi lần nhìn lại những tấm hình chụp chung là lại thấy ấm lòng.\nCảm ơn cả nhóm vì đã luôn là nơi bình yên và vui vẻ nhất của mình.",
+                    photos: [
+                        "0df3aa69-fc6e-4e12-ae67-71663b7cee4c.jpg"
+                    ]
+                },
+                "TÉP": {
+                    visibility: "view",
+                    badge: "GÓC BÍ MẬT CỦA TÉP • VIP VAULT",
+                    title: "Kho Lưu Trữ Của Tép",
+                    description: "Bộ sưu tập bí mật của Nguyễn Thị Cẩm Tú.",
+                    letterTitle: "Tâm Thư Của Tép Gửi Nhóm",
+                    letterContent: "Dù đôi lúc hơi bận rộn nhưng lúc nào cũng nhớ tới 5 đứa bạn thân.\nChúc cả nhóm mình luôn rạng rỡ và hạnh phúc nhé!",
+                    photos: [
+                        "1796656076444_481331640275421601_480919489076382627_f7e56fa224bea86be17caa9aab2691c2.jpg"
+                    ]
+                }
+            },
+
+            cover: {
+                image: "1790944043107_481331640275421601_480919489076382627_48724c58210d53e2f85ad24156403602.jpg",
+                yearBadge: " • NHÓM 6 NGƯỜI BẠN",
+                title: "Thanh Xuân Của Chúng Ta",
+                subtitle: "6 mảnh ghép rực rỡ dưới bầu trời năm ấy",
+                intro: "Có những ngày nắng sân trường, những tiếng cười giòn tan không dứt và 6 con người đã cùng nhau viết nên những trang nhật ký đẹp nhất tuổi học trò."
+            },
+            members: [
+                {
+                    name: "LÊ ANH QUÂN",
+                    nickname: "KEN",
+                    photo: "1787386691402_6143990505279911756_g6568474495687564584_434f155af95c03ee040c98929d9b611f.jpg",
+                    quote: "Con ốc sên của nhóm, cây hài của 6 đứa"
+                },
+                {
+                    name: "TRẦN LAN ANH",
+                    nickname: "TÉT",
+                    photo: "1787387257983_6143990505279911756_g6568474495687564584_a66d54579d7b4a42353e19e49ec24629.jpg",
+                    quote: "Người chuyên ra kèo cho nhóm nhưng lúc nào cũng là dự án ma"
+                },
+                {
+                    name: "NGUYỄN TIẾN ĐỨC",
+                    nickname: "BI",
+                    photo: "1796654990260_481331640275421601_480919489076382627_30af8f0fb08df2b5232ffa69ccfa5b04.jpg",
+                    quote: "Người out meta của nhóm."
+                },
+                {
+                    name: "TRƯƠNG THĂNG LONG",
+                    nickname: "TÔM",
+                    photo: "64bee469-9310-4f84-9233-c7811a04c4b8.jpg",
+                    quote: "."
+                },
+                {
+                    name: "LÊ THỊ HOÀI VY",
+                    nickname: "NHÍM",
+                    photo: "0df3aa69-fc6e-4e12-ae67-71663b7cee4c.jpg",
+                    quote: "Mảnh ghép dịu dàng luôn lắng nghe và giữ lửa cho cả nhóm."
+                },
+                {
+                    name: "NGUYỄN THỊ CẨM TÚ",
+                    nickname: "TÉP",
+                    photo: "1796656076444_481331640275421601_480919489076382627_f7e56fa224bea86be17caa9aab2691c2.jpg",
+                    quote: "Chuyên gia bùm kèo nhưng hễ xuất hiện là vui hết nấc."
+                }
+            ],
+            timeline: [
+                {
+                    date: "Ngày 14 / 08 / 2026",
+                    title: "Hoạt động đầu tiên của nhóm và cũng là quá trình tạo nên grl",
+                    photos: [
+                        "1796657222618_481331640275421601_480919489076382627_d68cc0d84c15cca3093280880cf6ea50.jpg",
+                        "1796714680352_481331640275421601_480919489076382627_8977bed2b355fbd65e9faa316ee3f1fb.jpg",
+                        "1796657221974_481331640275421601_480919489076382627_b27c77b94311ba48e1690eed988ce527.jpg",
+                        "1796657452607_481331640275421601_480919489076382627_686c6cba41143066206a83c0a893ae49.jpg",
+                        "1796656728194_481331640275421601_480919489076382627_b3d5365cdb7a437a3fbf5ba3545ef8c5.jpg"
+                    ],
+                    description: "."
+                },
+                {
+                    date: "Ngày 17 / 08 / 2026",
+                    title: "Ngày tựu trường",
+                    photos: [
+                        "1796656728364_481331640275421601_480919489076382627_f38f44b2caefab494a320e3cb40a4eae.jpg",
+                        "1796657817784_481331640275421601_480919489076382627_89a5737cdcb6010e54366a9b9dc04a3c.jpg",
+                        "1796657412928_481331640275421601_480919489076382627_b7f9fb901f8b47518f664b922b2d7908.jpg",
+                        "1789994210491_481331640275421601_480919489076382627_dbf8b8a5fd1cef6fca7d82fcb3c862d7.jpg"
+                    ],
+                    description: "Sáu đứa còn bỡ ngỡ đứng cạnh nhau chụp tấm hình đầu tiên ở góc sân trường, chẳng ngờ sau này lại thân đến thế."
+                },
+                {
+                    date: "Ngày 22 / 08 / 2026",
+                    title: "Đi Date tập thể",
+                    photos: [
+                        "1796658928318_481331640275421601_480919489076382627_30f8d606d120092c89962357ec313883.jpg",
+                        "1796658809204_481331640275421601_480919489076382627_5b95185c5ca897bf10cd166b739f2726.jpg",
+                        "1789994208622_481331640275421601_480919489076382627_61d134d337df8388fbac331c0e617daa.jpg",
+                        "1787378704369_4584309827964354705_g6568474495687564584_da300e5fc03dc3b591161a970965d39d.jpg"
+                    ],
+                    description: "Dù mệt nhoài nhưng nụ cười của cả 6 đứa vẫn sáng bừng cả góc phố."
+                },
+                {
+                    date: "Ngày 23 / 08 / 2026",
+                    title: "Photobooth 7 thành viên",
+                    photos: [
+                        "1796656650862_481331640275421601_480919489076382627_7b7068ab635378df845af13f3a3e0e31.jpg",
+                        "1796658994630_481331640275421601_480919489076382627_e441f130b164abdde312965cf76bb972.jpg",
+                        "1789994207730_481331640275421601_480919489076382627_89d5477e14c39a3ec6e5703b90e83bb7.jpg"
+                    ],
+                    description: "Tám chuyện xuyên thời gian và lưu giữ những biểu cảm có một không hai."
+                },
+                {
+                    date: "Ngày 24 / 09 / 2026",
+                    title: "Photobooth nhưng chỉ còn lại 6 thành viên",
+                    photos: [
+                        "1796658847169_481331640275421601_480919489076382627_1693443db5023dbdae6758d9de81a124.jpg",
+                        "1796656727524_481331640275421601_480919489076382627_32a6a4469b6107edd36bbd37cda3d922.jpg",
+                        "1790944043107_481331640275421601_480919489076382627_48724c58210d53e2f85ad24156403602.jpg"
+                    ],
+                    description: "Dù thiếu một mảnh ghép nhưng 6 đứa vẫn luôn rạng rỡ bên nhau, tiếp tục hành trình thanh xuân."
+                }
+            ]
+        };
+
+        const FULL_CONFIG_STORAGE_KEY = "thanh_xuan_full_config_v4";
+        const FIREBASE_URL_STORAGE_KEY = "thanh_xuan_firebase_db_url_v1";
+        const LOGGED_IN_MEMBER_KEY = "thanh_xuan_logged_in_member_v1";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const audioEl = document.getElementById('bg-music');
+            const coverScreen = document.getElementById('cover-screen');
+            const startFilmBtn = document.getElementById('start-film-btn');
+            const coverLoginBtn = document.getElementById('cover-login-btn');
+            const coverLoginLabel = document.getElementById('cover-login-label');
+            const coverEditBtn = document.getElementById('cover-edit-btn');
+            const topCinemaBar = document.getElementById('top-cinema-bar');
+            const firebaseLiveBadge = document.getElementById('firebase-live-badge');
+            const cinemaControls = document.getElementById('cinema-controls');
+            const filmViewport = document.getElementById('film-viewport');
+            const filmFramesTrack = document.getElementById('film-frames-track');
+            const currentSceneIndicator = document.getElementById('current-scene-indicator');
+            const scrollPercentText = document.getElementById('scroll-percent');
+
+            const memberAuthBtn = document.getElementById('member-auth-btn');
+            const memberAuthIcon = document.getElementById('member-auth-icon');
+            const memberAuthLabel = document.getElementById('member-auth-label');
+            const memberLoginModal = document.getElementById('member-login-modal');
+            const memberLoginBox = document.getElementById('member-login-box');
+            const closeMemberLoginBtn = document.getElementById('close-member-login-btn');
+            const loggedInAccountPanel = document.getElementById('logged-in-account-panel');
+            const loggedInNameDisplay = document.getElementById('logged-in-name-display');
+            const loggedInNickDisplay = document.getElementById('logged-in-nick-display');
+            const currentPinHint = document.getElementById('current-pin-hint');
+            const changePinCurrentInput = document.getElementById('change-pin-current-input');
+            const changePinNewInput = document.getElementById('change-pin-new-input');
+            const changePinConfirmInput = document.getElementById('change-pin-confirm-input');
+            const changePinStatus = document.getElementById('change-pin-status');
+            const changePinSubmitBtn = document.getElementById('change-pin-submit-btn');
+            const openMyVaultDirectBtn = document.getElementById('open-my-vault-direct-btn');
+            const memberLogoutBtn = document.getElementById('member-logout-btn');
+            const memberLoginForm = document.getElementById('member-login-form');
+            const loginMemberSelect = document.getElementById('login-member-select');
+            const loginMemberPassword = document.getElementById('login-member-password');
+            const memberLoginError = document.getElementById('member-login-error');
+            const memberLoginSubmitBtn = document.getElementById('member-login-submit-btn');
+
+            const toggleMusicBtn = document.getElementById('toggle-music-btn');
+            const musicDiscIcon = document.getElementById('music-disc-icon');
+            const eqVisualizer = document.getElementById('eq-visualizer');
+            const musicStatusDot = document.getElementById('music-status-dot');
+            const musicStatusText = document.getElementById('music-status-text');
+            const musicSeekBar = document.getElementById('music-seek-bar');
+            const volumeSlider = document.getElementById('volume-slider');
+            const volumeIcon = document.getElementById('volume-icon');
+
+            const toggleAutoScrollBtn = document.getElementById('toggle-autoscroll-btn');
+            const autoScrollIcon = document.getElementById('autoscroll-icon');
+            const autoScrollLabel = document.getElementById('autoscroll-label');
+            const replayBtn = document.getElementById('replay-btn');
+            const speedButtons = document.querySelectorAll('.speed-btn');
+            const jumpButtons = document.querySelectorAll('.jump-btn');
+
+            const openEditorBtn = document.getElementById('open-content-editor-btn');
+            const editorModal = document.getElementById('content-editor-modal');
+            const editorSubInfo = document.getElementById('editor-sub-info');
+            const closeEditorBtn = document.getElementById('close-editor-btn');
+            const editorTabButtons = document.querySelectorAll('.editor-tab-btn');
+            const editorBody = document.getElementById('editor-body');
+
+            const copyFullConfigBtn = document.getElementById('copy-full-config-btn');
+            const editorStatusMsg = document.getElementById('editor-status-msg');
+
+            const pinModal = document.getElementById('pin-modal');
+            const pinBox = document.getElementById('pin-box');
+            const pinLockIconWrap = document.getElementById('pin-lock-icon-wrap');
+            const pinLockIcon = document.getElementById('pin-lock-icon');
+            const pinModalHeading = document.getElementById('pin-modal-heading');
+            const pinInput = document.getElementById('pin-input');
+            const pinError = document.getElementById('pin-error');
+            const pinSubmitBtn = document.getElementById('pin-submit-btn');
+            const closePinBtn = document.getElementById('close-pin-btn');
+
+            const photoModal = document.getElementById('photo-modal');
+            const vaultSubpageBar = document.getElementById('vault-subpage-bar');
+            const vaultPagePhotosBtn = document.getElementById('vault-page-photos-btn');
+            const vaultPageLetterBtn = document.getElementById('vault-page-letter-btn');
+            const modalPhotosView = document.getElementById('modal-photos-view');
+            const modalLetterView = document.getElementById('modal-letter-view');
+            const vaultOwnerQuickEditBtn = document.getElementById('vault-owner-quick-edit-btn');
+            const vaultQuickEditLabel = document.getElementById('vault-quick-edit-label');
+
+            const letterViewTitle = document.getElementById('letter-view-title');
+            const letterReadBox = document.getElementById('letter-read-box');
+            const letterContentDisplay = document.getElementById('letter-content-display');
+            const letterSignatureDisplay = document.getElementById('letter-signature-display');
+            const toggleEditLetterBtn = document.getElementById('toggle-edit-letter-btn');
+            const letterEditBox = document.getElementById('letter-edit-box');
+            const letterTitleInput = document.getElementById('letter-title-input');
+            const letterBodyInput = document.getElementById('letter-body-input');
+            const cancelEditLetterBtn = document.getElementById('cancel-edit-letter-btn');
+            const saveLetterBtn = document.getElementById('save-letter-btn');
+
+            const modalImg = document.getElementById('modal-img');
+            const modalCounter = document.getElementById('modal-counter');
+            const modalThumbnails = document.getElementById('modal-thumbnails');
+            const modalBadge = document.getElementById('modal-badge');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDesc = document.getElementById('modal-desc');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalPrevBtn = document.getElementById('modal-prev-btn');
+            const modalNextBtn = document.getElementById('modal-next-btn');
+
+            let isAutoScrolling = false;
+            let autoScrollAnimationId = null;
+            let scrollSpeed = 80;
+            let wasScrollingBeforeModal = false;
+            let singleLoopWidth = 0;
+            let activeEditorTab = 'cover';
+            let currentLoggedInMember = sessionStorage.getItem(LOGGED_IN_MEMBER_KEY) || "";
+
+            const polaroidStates = {};
+            let currentModalPhotos = [];
+            let currentModalIndex = 0;
+            let isSecretVaultMode = false;
+            let activeVaultData = null;
+            let currentVaultSubpage = 'photos';
+
+            let firebaseEventSource = null;
+            let firebaseSyncTimer = null;
+            let lastSyncedHash = "";
+
+            const FALLBACK_IMG = "https://placehold.co/800x600/2c2520/e5a93c?text=Khung+Anh+Bi+Mat";
+
+            function normalizePath(path) {
+                return String(path || '').replace(/\\/g, '/');
+            }
+
+            function escapeHtml(str) {
+                return String(str ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function getMemberAccount(nickname) {
+                const key = String(nickname || '').trim().toUpperCase();
+                return CONFIG.MEMBER_ACCOUNTS[key] || null;
+            }
+
+            function getAccountPin(nickname) {
+                const acc = getMemberAccount(nickname);
+                if (!acc) return "";
+                return String(acc.password ?? "").trim();
+            }
+
+            function getRawVaultObject(nickname) {
+                const key = String(nickname || '').trim().toUpperCase();
+                if (key === "BI") return CONFIG.BI_SECRET_GALLERY;
+                const vaults = CONFIG.SECRET_VAULTS || {};
+                const foundKey = Object.keys(vaults).find(k => k.trim().toUpperCase() === key);
+                return foundKey ? vaults[foundKey] : null;
+            }
+
+            // Chuẩn hóa chế độ quyền: "view" | "private" | "edit"
+            function getVaultVisibility(nickname) {
+                const key = String(nickname || '').trim().toUpperCase();
+                const vaultObj = getRawVaultObject(key);
+                const raw = vaultObj && typeof vaultObj.visibility === 'string'
+                    ? vaultObj.visibility.trim().toLowerCase()
+                    : "";
+                if (raw === "view" || raw === "private" || raw === "edit") {
+                    return raw;
+                }
+                return key === "BI" ? "private" : "view";
+            }
+
+            function isOwnerOfVault(ownerKey) {
+                if (!currentLoggedInMember || !ownerKey) return false;
+                return currentLoggedInMember.toUpperCase() === String(ownerKey).trim().toUpperCase();
+            }
+
+            // Quyền chỉnh sửa: chủ tài khoản luôn được sửa; người khác chỉ được sửa khi chế độ là "edit"
+            function canEditVault(vaultData) {
+                if (!vaultData || !vaultData.gallery) return false;
+                if (vaultData.isMemberVault && isOwnerOfVault(vaultData.ownerKey)) return true;
+                return getVaultVisibility(vaultData.ownerKey) === "edit";
+            }
+
+            function updateMemberAuthUI() {
+                const acc = getMemberAccount(currentLoggedInMember);
+                if (acc) {
+                    memberAuthBtn.className = 'px-3 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/50 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer';
+                    memberAuthIcon.className = 'fa-solid fa-user-check text-emerald-400';
+                    memberAuthLabel.textContent = acc.username;
+                    coverLoginLabel.textContent = `Tài khoản: ${acc.username}`;
+                    editorSubInfo.textContent = `Đang đăng nhập: ${acc.fullName} (${acc.username}) - Bạn được sửa trang ẩn & tâm thư của ${acc.username}`;
+                } else {
+                    memberAuthBtn.className = 'px-3 py-1.5 rounded-full bg-white/10 hover:bg-cinema-gold/25 text-stone-200 border border-white/20 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer';
+                    memberAuthIcon.className = 'fa-solid fa-user-circle text-cinema-gold';
+                    memberAuthLabel.textContent = 'Đăng nhập';
+                    coverLoginLabel.textContent = 'Đăng nhập thành viên';
+                    editorSubInfo.textContent = 'Chưa đăng nhập tài khoản thành viên (Đăng nhập để sửa trang ẩn riêng của bạn)';
+                }
+            }
+
+            function resetPinChangeFields() {
+                changePinCurrentInput.value = "";
+                changePinNewInput.value = "";
+                changePinConfirmInput.value = "";
+                changePinStatus.textContent = "";
+                changePinStatus.className = "text-xs min-h-[16px] text-center";
+            }
+
+            function openMemberLoginModal() {
+                wasScrollingBeforeModal = isAutoScrolling;
+                stopAutoScroll();
+                memberLoginError.textContent = "";
+                loginMemberPassword.value = "";
+                resetPinChangeFields();
+
+                const acc = getMemberAccount(currentLoggedInMember);
+                if (acc) {
+                    loggedInAccountPanel.classList.remove('hidden');
+                    memberLoginForm.classList.add('hidden');
+                    loggedInNameDisplay.textContent = `${acc.fullName} (${acc.username})`;
+                    loggedInNickDisplay.textContent = acc.username;
+                    currentPinHint.textContent = `PIN hiện tại: ${getAccountPin(acc.username)}`;
+                } else {
+                    loggedInAccountPanel.classList.add('hidden');
+                    memberLoginForm.classList.remove('hidden');
+                }
+
+                memberLoginModal.classList.remove('hidden');
+                memberLoginModal.classList.add('flex');
+                setTimeout(() => {
+                    memberLoginModal.classList.remove('opacity-0');
+                    if (!acc) loginMemberPassword.focus();
+                }, 10);
+            }
+
+            function handleChangeOwnPin() {
+                const acc = getMemberAccount(currentLoggedInMember);
+                if (!acc) return;
+
+                const currentPin = changePinCurrentInput.value.trim();
+                const newPin = changePinNewInput.value.trim();
+                const confirmPin = changePinConfirmInput.value.trim();
+                const actualCurrentPin = getAccountPin(acc.username);
+
+                if (!currentPin || !newPin || !confirmPin) {
+                    changePinStatus.textContent = "Vui lòng nhập đầy đủ mã PIN hiện tại, mã PIN mới và xác nhận!";
+                    changePinStatus.className = "text-xs min-h-[16px] text-center text-rose-400";
+                    return;
+                }
+
+                if (currentPin !== actualCurrentPin) {
+                    changePinStatus.textContent = "Mã PIN hiện tại chưa chính xác!";
+                    changePinStatus.className = "text-xs min-h-[16px] text-center text-rose-400";
+                    changePinCurrentInput.focus();
+                    return;
+                }
+
+                if (newPin !== confirmPin) {
+                    changePinStatus.textContent = "Mã PIN mới và xác nhận mã PIN không khớp!";
+                    changePinStatus.className = "text-xs min-h-[16px] text-center text-rose-400";
+                    changePinConfirmInput.focus();
+                    return;
+                }
+
+                if (newPin.length < 4) {
+                    changePinStatus.textContent = "Mã PIN mới nên có ít nhất 4 ký tự!";
+                    changePinStatus.className = "text-xs min-h-[16px] text-center text-rose-400";
+                    changePinNewInput.focus();
+                    return;
+                }
+
+                acc.password = newPin;
+                if (acc.username === "BI") {
+                    CONFIG.BI_SECRET_PIN = newPin;
+                }
+                saveFullConfig(`Đã đổi mã PIN tài khoản ${acc.username}!`);
+                currentPinHint.textContent = `PIN hiện tại: ${newPin}`;
+                changePinCurrentInput.value = "";
+                changePinNewInput.value = "";
+                changePinConfirmInput.value = "";
+                changePinStatus.textContent = `Đổi mã PIN tài khoản ${acc.username} thành công!`;
+                changePinStatus.className = "text-xs min-h-[16px] text-center text-emerald-400 font-semibold";
+            }
+
+            function closeMemberLoginModal(resumeScroll = true) {
+                memberLoginModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    memberLoginModal.classList.add('hidden');
+                    memberLoginModal.classList.remove('flex');
+                    if (resumeScroll && wasScrollingBeforeModal && coverScreen.style.display === 'none') {
+                        startAutoScroll();
+                    }
+                }, 250);
+            }
+
+            function handleMemberLoginSubmit() {
+                const selectedNick = loginMemberSelect.value.trim().toUpperCase();
+                const enteredPass = loginMemberPassword.value.trim();
+                const acc = getMemberAccount(selectedNick);
+
+                if (!acc) {
+                    memberLoginError.textContent = "Tài khoản không tồn tại!";
+                    return;
+                }
+
+                const validPass = getAccountPin(selectedNick);
+                const vaultObj = getSecretVaultData(selectedNick);
+
+                if (enteredPass === validPass) {
+                    currentLoggedInMember = selectedNick;
+                    sessionStorage.setItem(LOGGED_IN_MEMBER_KEY, selectedNick);
+                    updateMemberAuthUI();
+                    closeMemberLoginModal(false);
+
+                    if (vaultObj) {
+                        launchVaultGallery(vaultObj, true);
+                    }
+                } else {
+                    memberLoginError.textContent = `Sai mã PIN cho tài khoản ${selectedNick}!`;
+                    loginMemberPassword.value = "";
+                    loginMemberPassword.focus();
+                    memberLoginBox.classList.remove('shake-error');
+                    void memberLoginBox.offsetWidth;
+                    memberLoginBox.classList.add('shake-error');
+                }
+            }
+
+            memberAuthBtn.addEventListener('click', openMemberLoginModal);
+            coverLoginBtn.addEventListener('click', openMemberLoginModal);
+            closeMemberLoginBtn.addEventListener('click', () => closeMemberLoginModal(true));
+            memberLoginModal.addEventListener('click', (e) => {
+                if (e.target === memberLoginModal) closeMemberLoginModal(true);
+            });
+            changePinSubmitBtn.addEventListener('click', handleChangeOwnPin);
+            [changePinCurrentInput, changePinNewInput, changePinConfirmInput].forEach(inp => {
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleChangeOwnPin();
+                    }
+                });
+            });
+            memberLoginSubmitBtn.addEventListener('click', handleMemberLoginSubmit);
+            loginMemberPassword.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleMemberLoginSubmit();
+                } else if (e.key === 'Escape') {
+                    closeMemberLoginModal(true);
+                }
+            });
+
+            memberLogoutBtn.addEventListener('click', () => {
+                currentLoggedInMember = "";
+                sessionStorage.removeItem(LOGGED_IN_MEMBER_KEY);
+                updateMemberAuthUI();
+                openMemberLoginModal();
+            });
+
+            openMyVaultDirectBtn.addEventListener('click', () => {
+                if (!currentLoggedInMember) return;
+                const vaultObj = getSecretVaultData(currentLoggedInMember);
+                closeMemberLoginModal(false);
+                if (vaultObj) launchVaultGallery(vaultObj, true);
+            });
+
+            function getEditableConfigPayload() {
+                return {
+                    MUSIC_URL: CONFIG.MUSIC_URL,
+                    musicTitle: CONFIG.musicTitle,
+                    MEMBER_ACCOUNTS: CONFIG.MEMBER_ACCOUNTS,
+                    BI_SECRET_PIN: CONFIG.BI_SECRET_PIN,
+                    BI_SECRET_GALLERY: CONFIG.BI_SECRET_GALLERY,
+                    PHOTO_SECRET_VAULTS: CONFIG.PHOTO_SECRET_VAULTS,
+                    SECRET_VAULTS: CONFIG.SECRET_VAULTS,
+                    cover: CONFIG.cover,
+                    members: CONFIG.members,
+                    timeline: CONFIG.timeline,
+                    updatedAt: Date.now()
+                };
+            }
+
+            function applyIncomingSharedPayload(data) {
+                if (!data || typeof data !== 'object') return false;
+                if (typeof data.MUSIC_URL === 'string') CONFIG.MUSIC_URL = data.MUSIC_URL;
+                if (typeof data.musicTitle === 'string') CONFIG.musicTitle = data.musicTitle;
+                if (data.MEMBER_ACCOUNTS && typeof data.MEMBER_ACCOUNTS === 'object') {
+                    Object.keys(data.MEMBER_ACCOUNTS).forEach(k => {
+                        const upperK = k.toUpperCase();
+                        if (CONFIG.MEMBER_ACCOUNTS[upperK] && data.MEMBER_ACCOUNTS[k]) {
+                            CONFIG.MEMBER_ACCOUNTS[upperK] = Object.assign({}, CONFIG.MEMBER_ACCOUNTS[upperK], data.MEMBER_ACCOUNTS[k]);
+                        }
+                    });
+                }
+                if (typeof data.BI_SECRET_PIN === 'string') CONFIG.BI_SECRET_PIN = data.BI_SECRET_PIN;
+                if (data.BI_SECRET_GALLERY && typeof data.BI_SECRET_GALLERY === 'object') {
+                    CONFIG.BI_SECRET_GALLERY = Object.assign({}, CONFIG.BI_SECRET_GALLERY, data.BI_SECRET_GALLERY);
+                }
+                if (data.PHOTO_SECRET_VAULTS && typeof data.PHOTO_SECRET_VAULTS === 'object') {
+                    CONFIG.PHOTO_SECRET_VAULTS = data.PHOTO_SECRET_VAULTS;
+                }
+                if (data.SECRET_VAULTS && typeof data.SECRET_VAULTS === 'object') {
+                    CONFIG.SECRET_VAULTS = data.SECRET_VAULTS;
+                }
+                if (data.cover && typeof data.cover === 'object') {
+                    CONFIG.cover = Object.assign({}, CONFIG.cover, data.cover);
+                }
+                if (Array.isArray(data.members) && data.members.length > 0) {
+                    CONFIG.members = data.members;
+                }
+                if (Array.isArray(data.timeline) && data.timeline.length > 0) {
+                    CONFIG.timeline = data.timeline;
+                }
+                return true;
+            }
+
+            function getFirebaseBaseUrl() {
+                const raw = (FIREBASE_DATABASE_URL || localStorage.getItem(FIREBASE_URL_STORAGE_KEY) || "").trim();
+                if (!raw) return "";
+                return raw.replace(/\/+$/, "").replace(/\.json$/, "");
+            }
+
+            function updateFirebaseBadge(status, labelText) {
+                if (!firebaseLiveBadge) return;
+                if (status === 'connected') {
+                    firebaseLiveBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-[10px] font-mono text-emerald-300';
+                    firebaseLiveBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>${labelText || 'FIREBASE LIVE'}</span>`;
+                } else if (status === 'syncing') {
+                    firebaseLiveBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-950/80 border border-amber-500/40 text-[10px] font-mono text-amber-300';
+                    firebaseLiveBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span><span>${labelText || 'ĐANG ĐỒNG BỘ...'}</span>`;
+                } else if (status === 'error') {
+                    firebaseLiveBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10px] font-mono text-rose-300';
+                    firebaseLiveBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span><span>${labelText || 'LỖI FIREBASE'}</span>`;
+                } else {
+                    firebaseLiveBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-stone-900/80 border border-stone-700 text-[10px] font-mono text-stone-400';
+                    firebaseLiveBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-stone-500"></span><span>CHƯA NỐI FIREBASE</span>`;
+                }
+            }
+
+            async function pushConfigToFirebase() {
+                const baseUrl = getFirebaseBaseUrl();
+                if (!baseUrl) return;
+                const endpoint = `${baseUrl}/thanh_xuan_shared_config.json`;
+                const payload = getEditableConfigPayload();
+                const payloadStr = JSON.stringify(payload);
+                lastSyncedHash = JSON.stringify({ ...payload, updatedAt: 0 });
+
+                updateFirebaseBadge('syncing', 'ĐANG LƯU CLOUD...');
+                try {
+                    const res = await fetch(endpoint, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: payloadStr
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    updateFirebaseBadge('connected', 'FIREBASE LIVE');
+                    editorStatusMsg.textContent = "Đã lưu & đồng bộ lên Cloud!";
+                } catch (err) {
+                    updateFirebaseBadge('error', 'LỖI ĐỒNG BỘ');
+                }
+            }
+
+            function scheduleFirebasePush() {
+                if (!getFirebaseBaseUrl()) return;
+                clearTimeout(firebaseSyncTimer);
+                firebaseSyncTimer = setTimeout(() => {
+                    pushConfigToFirebase();
+                }, 600);
+            }
+
+            async function connectFirebaseRealtimeSync() {
+                const baseUrl = getFirebaseBaseUrl();
+                if (firebaseEventSource) {
+                    firebaseEventSource.close();
+                    firebaseEventSource = null;
+                }
+                if (!baseUrl) {
+                    updateFirebaseBadge('offline');
+                    return;
+                }
+
+                const endpoint = `${baseUrl}/thanh_xuan_shared_config.json`;
+                updateFirebaseBadge('syncing', 'ĐANG KẾT NỐI...');
+
+                try {
+                    const res = await fetch(endpoint);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const remoteData = await res.json();
+
+                    if (remoteData && typeof remoteData === 'object') {
+                        applyIncomingSharedPayload(remoteData);
+                        lastSyncedHash = JSON.stringify({ ...getEditableConfigPayload(), updatedAt: 0 });
+                        localStorage.setItem(FULL_CONFIG_STORAGE_KEY, JSON.stringify(getEditableConfigPayload()));
+                        buildHorizontalFilmStrip(true);
+                    } else {
+                        await pushConfigToFirebase();
+                    }
+
+                    firebaseEventSource = new EventSource(endpoint);
+                    const handleRemoteStream = (event) => {
+                        try {
+                            const parsed = JSON.parse(event.data);
+                            if (!parsed || parsed.data === null || parsed.data === undefined) return;
+                            if (parsed.path === "/" && typeof parsed.data === 'object') {
+                                const incomingHash = JSON.stringify({
+                                    ...parsed.data,
+                                    updatedAt: 0
+                                });
+                                if (incomingHash !== lastSyncedHash) {
+                                    applyIncomingSharedPayload(parsed.data);
+                                    lastSyncedHash = JSON.stringify({ ...getEditableConfigPayload(), updatedAt: 0 });
+                                    localStorage.setItem(FULL_CONFIG_STORAGE_KEY, JSON.stringify(getEditableConfigPayload()));
+                                    buildHorizontalFilmStrip(true);
+                                    if (!editorModal.classList.contains('hidden')) {
+                                        renderEditorTab();
+                                    }
+                                }
+                            }
+                        } catch (e) {}
+                    };
+
+                    firebaseEventSource.addEventListener('put', handleRemoteStream);
+                    firebaseEventSource.addEventListener('patch', handleRemoteStream);
+                    firebaseEventSource.onopen = () => updateFirebaseBadge('connected', 'FIREBASE LIVE');
+                    firebaseEventSource.onerror = () => updateFirebaseBadge('error', 'MẤT KẾT NỐI');
+                } catch (err) {
+                    updateFirebaseBadge('error', 'LỖI FIREBASE');
+                }
+            }
+
+            function saveFullConfig(feedbackText = "Đã lưu thay đổi!") {
+                try {
+                    localStorage.setItem(FULL_CONFIG_STORAGE_KEY, JSON.stringify(getEditableConfigPayload()));
+                    editorStatusMsg.textContent = feedbackText;
+                    setTimeout(() => {
+                        if (editorStatusMsg.textContent === feedbackText) {
+                            editorStatusMsg.textContent = "";
+                        }
+                    }, 2600);
+                } catch (err) {
+                    editorStatusMsg.textContent = "Lưu ý: Dung lượng ảnh tải lên quá lớn để lưu bộ nhớ trình duyệt.";
+                }
+                scheduleFirebasePush();
+            }
+
+            function loadFullConfig() {
+                try {
+                    const raw = localStorage.getItem(FULL_CONFIG_STORAGE_KEY);
+                    if (raw) {
+                        const saved = JSON.parse(raw);
+                        applyIncomingSharedPayload(saved);
+                    }
+                } catch (err) {
+                    console.warn("Không thể đọc dữ liệu đã lưu:", err);
+                }
+            }
+
+            function getSecretVaultData(nickname) {
+                const key = String(nickname || '').trim().toUpperCase();
+                const visibility = getVaultVisibility(key);
+                const pinForPrivate = visibility === "private" ? getAccountPin(key) : "";
+
+                if (key === "BI") {
+                    return {
+                        ownerKey: "BI",
+                        isMemberVault: true,
+                        visibility,
+                        heading: CONFIG.BI_SECRET_GALLERY.title || "Góc Bí Mật Của Bi",
+                        pin: pinForPrivate,
+                        gallery: CONFIG.BI_SECRET_GALLERY
+                    };
+                }
+                const vaults = CONFIG.SECRET_VAULTS || {};
+                const foundKey = Object.keys(vaults).find(k => k.trim().toUpperCase() === key);
+                if (foundKey && vaults[foundKey]) {
+                    const prettyName = nickname.charAt(0).toUpperCase() + nickname.slice(1).toLowerCase();
+                    return {
+                        ownerKey: foundKey.trim().toUpperCase(),
+                        isMemberVault: true,
+                        visibility,
+                        heading: vaults[foundKey].title || `Góc Bí Mật Của ${prettyName}`,
+                        pin: pinForPrivate,
+                        gallery: vaults[foundKey]
+                    };
+                }
+                return null;
+            }
+
+            function getPhotoSecretVaultData(photoPath) {
+                const normalizedTarget = normalizePath(photoPath).trim();
+                const photoVaults = CONFIG.PHOTO_SECRET_VAULTS || {};
+                const foundKey = Object.keys(photoVaults).find(k => normalizePath(k).trim() === normalizedTarget);
+                if (foundKey && photoVaults[foundKey]) {
+                    return {
+                        ownerKey: null,
+                        isMemberVault: false,
+                        visibility: "private",
+                        heading: photoVaults[foundKey].title || "Khoảnh Khắc Bí Mật",
+                        pin: String(photoVaults[foundKey].pin ?? "").trim(),
+                        gallery: photoVaults[foundKey]
+                    };
+                }
+                return null;
+            }
+
+            function spawnDustParticles() {
+                const container = document.getElementById('dust-container');
+                for (let i = 0; i < 22; i++) {
+                    const dot = document.createElement('span');
+                    dot.className = 'dust-particle';
+                    const size = Math.random() * 3.5 + 1.5;
+                    dot.style.width = `${size}px`;
+                    dot.style.height = `${size}px`;
+                    dot.style.left = `${Math.random() * 100}%`;
+                    dot.style.top = `${Math.random() * 100}%`;
+                    dot.style.animationDuration = `${Math.random() * 9 + 7}s`;
+                    dot.style.animationDelay = `${Math.random() * 6}s`;
+                    container.appendChild(dot);
+                }
+            }
+
+            function getStackTransformStyle(offset) {
+                if (offset === 0) {
+                    return {
+                        transform: 'translate3d(0px, 0px, 24px) rotateZ(0deg) scale(1)',
+                        zIndex: 30,
+                        opacity: 1,
+                        filter: 'brightness(1)'
+                    };
+                }
+                const cappedOffset = Math.min(offset, 3);
+                const direction = offset % 2 === 1 ? 1 : -1;
+                const translateX = direction * (10 + cappedOffset * 4);
+                const translateY = cappedOffset * 6;
+                const translateZ = -cappedOffset * 22;
+                const rotateZ = direction * (3.5 + cappedOffset * 2);
+                const scale = Math.max(0.86, 1 - cappedOffset * 0.045);
+
+                return {
+                    transform: `translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateZ(${rotateZ}deg) scale(${scale})`,
+                    zIndex: 30 - offset,
+                    opacity: offset > 3 ? 0 : Math.max(0.65, 1 - cappedOffset * 0.12),
+                    filter: `brightness(${Math.max(0.75, 1 - cappedOffset * 0.08)})`
+                };
+            }
+
+            function generateSingleReelHTML(loopIdx) {
+                let html = '';
+
+                html += `
+                    <article ${loopIdx === 0 ? 'id="section-intro"' : ''} ${loopIdx === 1 ? 'id="loop-clone-start"' : ''} data-scene="MỞ MÀN CUỘN PHIM" class="film-frame-card w-[82vw] sm:w-[430px] shrink-0 bg-cinema-card border-2 border-cinema-gold/40 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-stone-700 pb-3 font-mono text-xs text-cinema-gold">
+                            <span>SCENE 00 • INTRO</span>
+                            <span>${CONFIG.members.length} SOULMATES</span>
+                        </div>
+                        <div class="my-auto py-6 text-center">
+                            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-cinema-gold/15 border border-cinema-gold/40 flex items-center justify-center text-cinema-gold text-3xl">
+                                <i class="fa-solid fa-clapperboard"></i>
+                            </div>
+                            <p class="font-mono text-xs tracking-widest text-cinema-gold uppercase mb-2">HÀNH TRÌNH KỶ NIỆM</p>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-snug mb-4">${escapeHtml(CONFIG.cover.title)}</h2>
+                            <p class="font-handwriting text-2xl sm:text-3xl text-cinema-gold mb-4">${escapeHtml(CONFIG.cover.subtitle)}</p>
+                            <p class="text-stone-400 text-xs sm:text-sm leading-relaxed">Thước phim đang chầm chậm lăn bánh: bắt đầu từ chân dung ${CONFIG.members.length} thành viên đến những khoảnh khắc Polaroid đáng nhớ nhất...</p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-mono text-stone-400 pt-3 border-t border-stone-800">
+                            <span><i class="fa-solid fa-infinity text-cinema-gold mr-1.5"></i>CUỘN PHIM VÒNG LẶP LIÊN TỤC</span>
+                            <span>35MM FILM</span>
+                        </div>
+                    </article>
+                `;
+
+                const totalMembers = String(CONFIG.members.length).padStart(2, '0');
+                CONFIG.members.forEach((member, idx) => {
+                    const memberNum = String(idx + 1).padStart(2, '0');
+                    const cleanPhoto = normalizePath(member.photo);
+                    const hasSecretVault = Boolean(getSecretVaultData(member.nickname));
+                    const isMine = isOwnerOfVault(member.nickname);
+
+                    html += `
+                        <article ${loopIdx === 0 && idx === 0 ? 'id="section-members"' : ''} data-scene="THÀNH VIÊN ${memberNum}/${totalMembers}: ${escapeHtml(member.name).toUpperCase()}" class="film-frame-card tilt-card w-[82vw] sm:w-[370px] shrink-0 bg-cinema-card border ${isMine ? 'border-emerald-500/60' : 'border-stone-700/80'} hover:border-cinema-gold/60 rounded-2xl p-5 flex flex-col justify-between shadow-2xl">
+                            <div class="flex items-center justify-between font-mono text-xs text-cinema-gold/90 mb-3 pb-2 border-b border-stone-800">
+                                <span>FRAME #${memberNum}A</span>
+                                <span class="px-2.5 py-0.5 rounded bg-cinema-gold/15 border border-cinema-gold/30 font-bold">
+                                    ${isMine ? '<i class="fa-solid fa-user-check text-emerald-400 mr-1"></i>TÀI KHOẢN CỦA BẠN' : `MEMBER ${memberNum} / ${totalMembers}`}
+                                </span>
+                            </div>
+                            <div data-member-idx="${idx}" class="member-zoom-trigger group relative aspect-[4/4] sm:aspect-[4/4.15] w-full rounded-xl overflow-hidden bg-stone-900 border-4 border-cinema-paper/90 shadow-lg cursor-zoom-in mb-4">
+                                <img src="${cleanPhoto}" alt="${escapeHtml(member.name)}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-3 pointer-events-none">
+                                    <span class="text-xs text-white bg-black/80 px-3.5 py-1.5 rounded-full backdrop-blur-sm border border-white/15">
+                                        <i class="fa-solid fa-magnifying-glass-plus mr-1 text-cinema-gold"></i> Phóng to ảnh
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="text-center flex-1 flex flex-col justify-between">
+                                <div>
+                                    <span data-nickname="${escapeHtml(member.nickname)}" ${hasSecretVault ? 'title="Chạm để mở trang ẩn & tâm thư..."' : ''} class="${hasSecretVault ? 'secret-vault-trigger cursor-pointer hover:bg-cinema-gold hover:text-cinema-bg hover:shadow-[0_0_20px_rgba(229,169,60,0.65)] active:scale-95 transition-all' : ''} inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cinema-gold/15 border border-cinema-gold/40 text-cinema-gold text-xs font-semibold mb-2">
+                                        <i class="fa-solid ${hasSecretVault ? 'fa-key' : 'fa-star'} text-[10px]"></i>
+                                        <span>${escapeHtml(member.nickname)}</span>
+                                    </span>
+                                    <h3 class="font-serif text-2xl font-bold text-white mb-2">${escapeHtml(member.name)}</h3>
+                                </div>
+                                <p class="text-stone-300 text-xs sm:text-sm leading-relaxed italic bg-black/30 rounded-xl p-3 border border-stone-800/80">"${escapeHtml(member.quote)}"</p>
+                            </div>
+                        </article>
+                    `;
+                });
+
+                html += `
+                    <article ${loopIdx === 0 ? 'id="section-timeline"' : ''} data-scene="DÒNG THỜI GIAN SỰ KIỆN NHÓM" class="film-frame-card w-[75vw] sm:w-[340px] shrink-0 bg-gradient-to-b from-[#251e18] to-[#171310] border-2 border-dashed border-cinema-gold/50 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-2xl">
+                        <span class="px-3 py-1 rounded-full bg-cinema-gold/20 text-cinema-gold font-mono text-xs tracking-widest mb-4">SCENE 02 • TIMELINE</span>
+                        <i class="fa-solid fa-images text-4xl text-cinema-gold mb-4"></i>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3">Dòng Thời Gian Của Cả Nhóm</h3>
+                        <p class="text-stone-300 text-xs sm:text-sm leading-relaxed mb-4">Mỗi khoảnh khắc là một xấp ảnh Polaroid kỷ niệm. Chạm hoặc vuốt xấp ảnh để lật từng tấm ra phía sau nhé!</p>
+                        <div class="text-cinema-gold text-xs font-mono flex items-center gap-2">
+                            <span>TIẾP THEO</span>
+                            <i class="fa-solid fa-angles-right"></i>
+                        </div>
+                    </article>
+                `;
+
+                CONFIG.timeline.forEach((event, eventIdx) => {
+                    const eventNum = String(eventIdx + 1).padStart(2, '0');
+                    const stackKey = `${loopIdx}-${eventIdx}`;
+                    const photos = Array.isArray(event.photos) && event.photos.length > 0
+                        ? event.photos.map(normalizePath)
+                        : [FALLBACK_IMG];
+
+                    polaroidStates[stackKey] = {
+                        currentIndex: 0,
+                        isAnimating: false
+                    };
+
+                    let polaroidCardsHTML = '';
+                    photos.forEach((photoUrl, photoIdx) => {
+                        const styleObj = getStackTransformStyle(photoIdx);
+                        polaroidCardsHTML += `
+                            <div data-photo-idx="${photoIdx}"
+                                 style="transform: ${styleObj.transform}; z-index: ${styleObj.zIndex}; opacity: ${styleObj.opacity}; filter: ${styleObj.filter};"
+                                 class="polaroid-3d-card absolute inset-0 bg-[#fdfbf7] p-2.5 pb-7 sm:p-3 sm:pb-8 rounded-lg shadow-[0_14px_30px_rgba(0,0,0,0.45)] border border-stone-300/90 flex flex-col">
+                                <div class="w-full h-full overflow-hidden rounded bg-stone-900 relative">
+                                    <img src="${photoUrl}" alt="${escapeHtml(event.title)} - Ảnh ${photoIdx + 1}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover pointer-events-none">
+                                </div>
+                                <div class="absolute bottom-1.5 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-stone-500">
+                                    <span>KODAK PORTRA 400</span>
+                                    <span>#${photoIdx + 1}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    let dotsHTML = '';
+                    if (photos.length > 1) {
+                        photos.forEach((_, dotIdx) => {
+                            const activeClass = dotIdx === 0 ? 'w-5 bg-amber-700' : 'w-2 bg-stone-400/70';
+                            dotsHTML += `<span data-dot-idx="${dotIdx}" class="polaroid-dot h-2 rounded-full transition-all duration-300 ${activeClass}"></span>`;
+                        });
+                    }
+
+                    html += `
+                        <article data-scene="SỰ KIỆN ${eventNum}: ${escapeHtml(event.title).toUpperCase()}" class="film-frame-card w-[88vw] sm:w-[480px] shrink-0 bg-cinema-paper text-cinema-ink rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col justify-between">
+                            <div class="flex items-center justify-between font-mono text-xs text-stone-600 mb-3 pb-2 border-b border-stone-300">
+                                <span class="font-bold text-amber-800"><i class="fa-regular fa-calendar-check mr-1.5"></i>${escapeHtml(event.date)}</span>
+                                <div class="flex items-center gap-2">
+                                    <span id="stack-counter-${stackKey}" class="px-2 py-0.5 rounded bg-amber-900/10 text-amber-900 font-bold">1 / ${photos.length}</span>
+                                    <button data-loop-idx="${loopIdx}" data-event-idx="${eventIdx}" title="Phóng to toàn màn hình" class="event-zoom-btn px-2.5 py-1 rounded-md bg-cinema-ink text-cinema-paper hover:bg-amber-800 transition-colors flex items-center gap-1 cursor-pointer">
+                                        <i class="fa-solid fa-expand text-[10px]"></i>
+                                        <span>Phóng to</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="px-4 sm:px-6 pt-1 pb-2">
+                                <div id="polaroid-stack-${stackKey}"
+                                     data-loop-idx="${loopIdx}"
+                                     data-event-idx="${eventIdx}"
+                                     title="${photos.length > 1 ? 'Chạm hoặc vuốt vào ảnh để lật tiếp' : 'Khoảnh khắc kỷ niệm'}"
+                                     class="polaroid-3d-stage relative aspect-[16/11] w-full mx-auto ${photos.length > 1 ? 'cursor-pointer' : ''}">
+                                    ${polaroidCardsHTML}
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between px-3 mt-1 mb-2 min-h-[18px]">
+                                <div id="polaroid-dots-${stackKey}" class="flex items-center gap-1.5">${dotsHTML}</div>
+                                ${photos.length > 1 ? `<span class="text-[11px] text-amber-800/90 font-medium flex items-center gap-1"><i class="fa-solid fa-hand-pointer"></i> Chạm ảnh để lật tiếp</span>` : ''}
+                            </div>
+                            <div class="text-center px-2 pt-1 border-t border-stone-300/70">
+                                <h4 class="font-eventTitle text-3xl sm:text-4xl font-bold text-cinema-ink mb-1.5 leading-snug">${escapeHtml(event.title)}</h4>
+                                <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">${escapeHtml(event.description)}</p>
+                            </div>
+                        </article>
+                    `;
+                });
+
+                return html;
+            }
+
+            function buildHorizontalFilmStrip(preserveAudio = false) {
+                const prevScroll = filmViewport.scrollLeft;
+                const wasPlaying = !audioEl.paused;
+                const prevAudioTime = audioEl.currentTime || 0;
+
+                if (!preserveAudio || normalizePath(audioEl.getAttribute('src')) !== normalizePath(CONFIG.MUSIC_URL)) {
+                    audioEl.src = CONFIG.MUSIC_URL;
+                    if (preserveAudio && wasPlaying) {
+                        audioEl.currentTime = prevAudioTime;
+                        audioEl.play().catch(() => {});
+                    }
+                }
+                audioEl.volume = Number(volumeSlider.value || 0.85);
+                document.getElementById('music-title-display').textContent = CONFIG.musicTitle;
+
+                const coverImg = document.getElementById('cover-bg-img');
+                coverImg.src = normalizePath(CONFIG.cover.image);
+                coverImg.onerror = () => { coverImg.src = FALLBACK_IMG; };
+
+                document.getElementById('cover-year-badge').textContent = CONFIG.cover.yearBadge;
+                document.getElementById('cover-title').textContent = CONFIG.cover.title;
+                document.getElementById('cover-subtitle').textContent = CONFIG.cover.subtitle;
+                document.getElementById('cover-desc').textContent = CONFIG.cover.intro;
+
+                filmFramesTrack.innerHTML = generateSingleReelHTML(0) + generateSingleReelHTML(1);
+                recalculateLoopWidth();
+                filmViewport.scrollLeft = prevScroll;
+                attachCardTiltEffects();
+                updateCenterSpotlight();
+                updateMemberAuthUI();
+            }
+
+            function readFilesAsDataUrls(fileList, callback) {
+                const files = Array.from(fileList || []);
+                files.forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        if (typeof reader.result === 'string') {
+                            callback(reader.result);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function applyAndRefresh(msg = "Đã lưu thay đổi!") {
+                saveFullConfig(msg);
+                buildHorizontalFilmStrip(true);
+            }
+
+            function switchEditorTab(tabName) {
+                activeEditorTab = tabName;
+                editorTabButtons.forEach(btn => {
+                    const isActive = btn.dataset.editorTab === tabName;
+                    btn.className = isActive
+                        ? 'editor-tab-btn px-3 py-1.5 rounded-lg bg-cinema-gold text-cinema-bg font-bold text-xs transition-colors cursor-pointer'
+                        : 'editor-tab-btn px-3 py-1.5 rounded-lg text-stone-300 hover:text-white text-xs font-medium transition-colors cursor-pointer';
+                });
+                renderEditorTab();
+            }
+
+            function renderEditorTab() {
+                if (activeEditorTab === 'cover') {
+                    editorBody.innerHTML = `
+                        <div class="bg-black/30 border border-stone-800 rounded-xl p-4 space-y-3">
+                            <h4 class="font-serif text-lg font-bold text-cinema-gold">Nội dung trang mở đầu (Cover)</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-mono text-stone-400 mb-1">DÒNG HUY HIỆU TRÊN CÙNG</label>
+                                    <input id="ed-cover-badge" type="text" value="${escapeHtml(CONFIG.cover.yearBadge)}" class="w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-mono text-stone-400 mb-1">TIÊU ĐỀ LỚN</label>
+                                    <input id="ed-cover-title" type="text" value="${escapeHtml(CONFIG.cover.title)}" class="w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-stone-400 mb-1">PHỤ ĐỀ VIẾT TAY</label>
+                                <input id="ed-cover-subtitle" type="text" value="${escapeHtml(CONFIG.cover.subtitle)}" class="w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-stone-400 mb-1">LỜI MỞ ĐẦU</label>
+                                <textarea id="ed-cover-intro" rows="2" class="w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">${escapeHtml(CONFIG.cover.intro)}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-stone-400 mb-1">ẢNH NỀN TRANG BÌA (Tên file, link ảnh hoặc tải lên)</label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input id="ed-cover-img" type="text" value="${escapeHtml(CONFIG.cover.image)}" class="flex-1 px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                                    <label class="px-3.5 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs text-cinema-gold font-semibold cursor-pointer flex items-center justify-center gap-1.5 shrink-0">
+                                        <i class="fa-solid fa-upload"></i><span>Chọn ảnh</span>
+                                        <input id="ed-cover-img-file" type="file" accept="image/*" class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-black/30 border border-stone-800 rounded-xl p-4 space-y-3">
+                            <h4 class="font-serif text-lg font-bold text-cinema-gold">Nhạc nền cuộn phim</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-mono text-stone-400 mb-1">TÊN BÀI NHẠC HIỂN THỊ</label>
+                                    <input id="ed-music-title" type="text" value="${escapeHtml(CONFIG.musicTitle)}" class="w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-mono text-stone-400 mb-1">FILE / LINK NHẠC (.MP3)</label>
+                                    <div class="flex gap-2">
+                                        <input id="ed-music-url" type="text" value="${escapeHtml(CONFIG.MUSIC_URL)}" class="flex-1 px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                                        <label title="Chọn file MP3 từ máy" class="px-3 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs text-cinema-gold cursor-pointer flex items-center">
+                                            <i class="fa-solid fa-music"></i>
+                                            <input id="ed-music-file" type="file" accept="audio/*" class="hidden">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    document.getElementById('ed-cover-badge').addEventListener('input', e => { CONFIG.cover.yearBadge = e.target.value; applyAndRefresh(); });
+                    document.getElementById('ed-cover-title').addEventListener('input', e => { CONFIG.cover.title = e.target.value; applyAndRefresh(); });
+                    document.getElementById('ed-cover-subtitle').addEventListener('input', e => { CONFIG.cover.subtitle = e.target.value; applyAndRefresh(); });
+                    document.getElementById('ed-cover-intro').addEventListener('input', e => { CONFIG.cover.intro = e.target.value; applyAndRefresh(); });
+                    document.getElementById('ed-cover-img').addEventListener('change', e => { CONFIG.cover.image = e.target.value.trim(); applyAndRefresh(); });
+                    document.getElementById('ed-cover-img-file').addEventListener('change', e => {
+                        readFilesAsDataUrls(e.target.files, dataUrl => {
+                            CONFIG.cover.image = dataUrl;
+                            document.getElementById('ed-cover-img').value = dataUrl;
+                            applyAndRefresh("Đã đổi ảnh trang bìa!");
+                        });
+                    });
+                    document.getElementById('ed-music-title').addEventListener('input', e => { CONFIG.musicTitle = e.target.value; applyAndRefresh(); });
+                    document.getElementById('ed-music-url').addEventListener('change', e => { CONFIG.MUSIC_URL = e.target.value.trim(); applyAndRefresh(); });
+                    document.getElementById('ed-music-file').addEventListener('change', e => {
+                        readFilesAsDataUrls(e.target.files, dataUrl => {
+                            CONFIG.MUSIC_URL = dataUrl;
+                            document.getElementById('ed-music-url').value = dataUrl;
+                            applyAndRefresh("Đã cập nhật file nhạc!");
+                        });
+                    });
+                    return;
+                }
+
+                if (activeEditorTab === 'members') {
+                    const cardsHtml = CONFIG.members.map((m, idx) => `
+                        <div class="bg-black/30 border border-stone-800 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center justify-between border-b border-stone-800 pb-2">
+                                <span class="font-mono text-xs text-cinema-gold font-bold">THÀNH VIÊN #${idx + 1}</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-[11px] font-mono text-stone-400 mb-1">HỌ VÀ TÊN</label>
+                                    <input data-member-field="name" data-idx="${idx}" type="text" value="${escapeHtml(m.name)}" class="member-field-input w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-mono text-stone-400 mb-1">BIỆT DANH</label>
+                                    <input data-member-field="nickname" data-idx="${idx}" type="text" value="${escapeHtml(m.nickname)}" class="member-field-input w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-stone-400 mb-1">CÂU NÓI / MÔ TẢ</label>
+                                <input data-member-field="quote" data-idx="${idx}" type="text" value="${escapeHtml(m.quote)}" class="member-field-input w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <img src="${normalizePath(m.photo)}" onerror="this.src='${FALLBACK_IMG}'" class="w-12 h-12 rounded-lg object-cover border border-stone-700 shrink-0">
+                                <div class="flex-1 flex flex-col sm:flex-row gap-2">
+                                    <input data-member-field="photo" data-idx="${idx}" type="text" value="${escapeHtml(m.photo)}" placeholder="Tên file hoặc link ảnh..." class="member-field-input flex-1 px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs text-white focus:border-cinema-gold focus:outline-none">
+                                    <label class="px-3 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs text-cinema-gold font-semibold cursor-pointer flex items-center justify-center gap-1 shrink-0">
+                                        <i class="fa-solid fa-upload"></i><span>Đổi ảnh</span>
+                                        <input data-member-file="${idx}" type="file" accept="image/*" class="member-file-input hidden">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    editorBody.innerHTML = `
+                        <p class="text-xs text-stone-300">Thông tin hiển thị công khai của <strong class="text-cinema-gold">${CONFIG.members.length}</strong> thành viên trên cuộn phim</p>
+                        ${cardsHtml}
+                    `;
+
+                    editorBody.querySelectorAll('.member-field-input').forEach(inp => {
+                        inp.addEventListener('change', () => {
+                            const idx = Number(inp.dataset.idx);
+                            const field = inp.dataset.memberField;
+                            CONFIG.members[idx][field] = inp.value;
+                            applyAndRefresh();
+                            if (field === 'photo') renderEditorTab();
+                        });
+                    });
+
+                    editorBody.querySelectorAll('.member-file-input').forEach(inp => {
+                        inp.addEventListener('change', () => {
+                            const idx = Number(inp.dataset.memberFile);
+                            readFilesAsDataUrls(inp.files, dataUrl => {
+                                CONFIG.members[idx].photo = dataUrl;
+                                applyAndRefresh("Đã cập nhật ảnh thành viên!");
+                                renderEditorTab();
+                            });
+                        });
+                    });
+                    return;
+                }
+
+                if (activeEditorTab === 'timeline') {
+                    const eventsHtml = CONFIG.timeline.map((ev, evIdx) => {
+                        const photosGrid = (ev.photos || []).map((p, pIdx) => `
+                            <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-900 border border-stone-700">
+                                <img src="${normalizePath(p)}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover">
+                                <button data-ev-idx="${evIdx}" data-p-idx="${pIdx}" title="Xóa ảnh này" class="del-ev-photo-btn absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[10px] flex items-center justify-center cursor-pointer">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        `).join('');
+
+                        return `
+                            <div class="bg-black/30 border border-stone-800 rounded-xl p-4 space-y-3">
+                                <div class="flex items-center justify-between border-b border-stone-800 pb-2">
+                                    <span class="font-mono text-xs text-cinema-gold font-bold">SỰ KIỆN #${evIdx + 1}</span>
+                                    ${CONFIG.timeline.length > 1 ? `
+                                        <button data-del-ev="${evIdx}" class="del-ev-btn px-2.5 py-1 rounded bg-rose-950/80 hover:bg-rose-800 text-rose-200 text-[11px] cursor-pointer">
+                                            <i class="fa-solid fa-trash mr-1"></i> Xóa sự kiện
+                                        </button>
+                                    ` : ''}
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-mono text-stone-400 mb-1">NGÀY / THỜI GIAN</label>
+                                        <input data-ev-field="date" data-ev-idx="${evIdx}" type="text" value="${escapeHtml(ev.date)}" class="ev-field-input w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="block text-[11px] font-mono text-stone-400 mb-1">TIÊU ĐỀ SỰ KIỆN</label>
+                                        <input data-ev-field="title" data-ev-idx="${evIdx}" type="text" value="${escapeHtml(ev.title)}" class="ev-field-input w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-mono text-stone-400 mb-1">MÔ TẢ KỶ NIỆM</label>
+                                    <textarea data-ev-field="description" data-ev-idx="${evIdx}" rows="2" class="ev-field-input w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">${escapeHtml(ev.description)}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-mono text-stone-400 mb-1.5">XẤP ẢNH POLAROID (${(ev.photos || []).length} ẢNH)</label>
+                                    <div class="grid grid-cols-4 sm:grid-cols-6 gap-2 mb-2">${photosGrid}</div>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input id="add-ev-photo-url-${evIdx}" type="text" placeholder="Thêm tên file hoặc link ảnh..." class="flex-1 px-3 py-1.5 rounded-lg bg-stone-900 border border-stone-700 text-xs text-white focus:border-cinema-gold focus:outline-none">
+                                        <button data-ev-idx="${evIdx}" class="add-ev-photo-url-btn px-3 py-1.5 rounded-lg bg-cinema-gold text-cinema-bg font-bold text-xs cursor-pointer shrink-0">
+                                            <i class="fa-solid fa-plus mr-1"></i> Thêm link
+                                        </button>
+                                        <label class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs text-cinema-gold font-semibold cursor-pointer flex items-center justify-center gap-1 shrink-0">
+                                            <i class="fa-solid fa-upload"></i><span>Tải ảnh</span>
+                                            <input data-ev-idx="${evIdx}" type="file" accept="image/*" multiple class="add-ev-photo-file hidden">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    editorBody.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <p class="text-xs text-stone-300">Hiện có <strong class="text-cinema-gold">${CONFIG.timeline.length}</strong> mốc sự kiện kỷ niệm</p>
+                            <button id="add-new-event-btn" class="px-3.5 py-1.5 rounded-xl bg-cinema-gold text-cinema-bg font-bold text-xs hover:bg-amber-400 transition-colors cursor-pointer">
+                                <i class="fa-solid fa-calendar-plus mr-1"></i> Thêm sự kiện mới
+                            </button>
+                        </div>
+                        ${eventsHtml}
+                    `;
+
+                    document.getElementById('add-new-event-btn').addEventListener('click', () => {
+                        CONFIG.timeline.push({
+                            date: "Ngày ... / ... / 2026",
+                            title: "Kỷ niệm mới của nhóm",
+                            photos: [FALLBACK_IMG],
+                            description: "Viết lời kể cho khoảnh khắc này..."
+                        });
+                        applyAndRefresh("Đã thêm sự kiện mới!");
+                        renderEditorTab();
+                    });
+
+                    editorBody.querySelectorAll('.del-ev-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            CONFIG.timeline.splice(Number(btn.dataset.delEv), 1);
+                            applyAndRefresh("Đã xóa sự kiện!");
+                            renderEditorTab();
+                        });
+                    });
+
+                    editorBody.querySelectorAll('.ev-field-input').forEach(inp => {
+                        inp.addEventListener('change', () => {
+                            const evIdx = Number(inp.dataset.evIdx);
+                            CONFIG.timeline[evIdx][inp.dataset.evField] = inp.value;
+                            applyAndRefresh();
+                        });
+                    });
+
+                    editorBody.querySelectorAll('.del-ev-photo-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const evIdx = Number(btn.dataset.evIdx);
+                            const pIdx = Number(btn.dataset.pIdx);
+                            CONFIG.timeline[evIdx].photos.splice(pIdx, 1);
+                            applyAndRefresh("Đã xóa ảnh khỏi sự kiện!");
+                            renderEditorTab();
+                        });
+                    });
+
+                    editorBody.querySelectorAll('.add-ev-photo-url-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const evIdx = Number(btn.dataset.evIdx);
+                            const inp = document.getElementById(`add-ev-photo-url-${evIdx}`);
+                            const val = inp.value.trim();
+                            if (!val) return;
+                            CONFIG.timeline[evIdx].photos.push(val);
+                            applyAndRefresh("Đã thêm ảnh vào sự kiện!");
+                            renderEditorTab();
+                        });
+                    });
+
+                    editorBody.querySelectorAll('.add-ev-photo-file').forEach(inp => {
+                        inp.addEventListener('change', () => {
+                            const evIdx = Number(inp.dataset.evIdx);
+                            readFilesAsDataUrls(inp.files, dataUrl => {
+                                CONFIG.timeline[evIdx].photos.push(dataUrl);
+                                applyAndRefresh("Đã tải ảnh lên sự kiện!");
+                                renderEditorTab();
+                            });
+                        });
+                    });
+                    return;
+                }
+
+                if (activeEditorTab === 'vaults') {
+                    const acc = getMemberAccount(currentLoggedInMember);
+                    if (!acc) {
+                        editorBody.innerHTML = `
+                            <div class="bg-black/40 border border-cinema-gold/35 rounded-2xl p-8 text-center space-y-3 my-4">
+                                <div class="w-14 h-14 mx-auto rounded-full bg-cinema-gold/15 border border-cinema-gold/40 flex items-center justify-center text-cinema-gold text-2xl">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <h4 class="font-serif text-xl font-bold text-white">Cần Đăng Nhập Tài Khoản Thành Viên</h4>
+                                <p class="text-xs sm:text-sm text-stone-300 max-w-md mx-auto leading-relaxed">
+                                    Mỗi thành viên (<strong class="text-cinema-gold">KEN, TÉT, BI, TÔM, NHÍM, TÉP</strong>) có một tài khoản riêng. Đăng nhập tài khoản của bạn để chọn chế độ hiển thị trang ẩn (cho xem, không cho xem, hoặc cho xem &amp; chỉnh sửa) và sửa nội dung/tâm thư của mình.
+                                </p>
+                                <button id="editor-prompt-login-btn" class="px-5 py-2.5 rounded-xl bg-cinema-gold text-cinema-bg font-bold text-xs hover:bg-amber-400 transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Đăng nhập ngay
+                                </button>
+                            </div>
+                        `;
+                        document.getElementById('editor-prompt-login-btn').addEventListener('click', () => {
+                            closeContentEditor();
+                            setTimeout(() => openMemberLoginModal(), 260);
+                        });
+                        return;
+                    }
+
+                    const ownerKey = acc.username;
+                    const vaultObj = getRawVaultObject(ownerKey);
+                    const currentVisibility = getVaultVisibility(ownerKey);
+                    const pinVal = getAccountPin(ownerKey);
+
+                    const visibilityNotes = {
+                        view: "Người khác mở trang ẩn của bạn sẽ xem được ảnh & tâm thư ngay, không thể chỉnh sửa.",
+                        private: `Người khác mở trang ẩn của bạn sẽ phải nhập đúng mã PIN tài khoản (PIN hiện tại: <strong class="text-cinema-gold font-mono">${escapeHtml(pinVal)}</strong>) mới được xem.`,
+                        edit: "Người khác mở trang ẩn của bạn sẽ xem được và cũng có thể chỉnh sửa ảnh & tâm thư."
+                    };
+
+                    const photosHtml = (vaultObj.photos || []).map((p, pIdx) => `
+                        <div class="relative aspect-square rounded-lg overflow-hidden bg-stone-900 border border-stone-700">
+                            <img src="${normalizePath(p)}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover">
+                            <button data-pidx="${pIdx}" title="Xóa ảnh" class="del-my-vault-photo-btn absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-[10px] flex items-center justify-center cursor-pointer">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `).join('');
+
+                    editorBody.innerHTML = `
+                        <div class="bg-emerald-950/35 border border-emerald-500/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 text-xs text-emerald-300">
+                                <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                                <span>Đang chỉnh sửa trang ẩn riêng của <strong>${escapeHtml(acc.fullName)} (${ownerKey})</strong></span>
+                            </div>
+                            <button id="editor-switch-acc-btn" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-stone-200 cursor-pointer">
+                                Đổi tài khoản
+                            </button>
+                        </div>
+
+                        <div class="bg-black/30 border border-stone-800 rounded-xl p-4 space-y-3">
+                            <h4 class="font-serif text-lg font-bold text-cinema-gold">Quyền truy cập trang ẩn của ${ownerKey} đối với người khác</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <button type="button" data-vis="view" class="vault-vis-btn px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${currentVisibility === 'view' ? 'bg-cinema-gold text-cinema-bg border-cinema-gold font-bold shadow-md' : 'bg-stone-900 text-stone-300 border-stone-700 hover:border-cinema-gold/50'}">
+                                    <i class="fa-solid fa-eye"></i>
+                                    <span>Cho người khác xem</span>
+                                </button>
+                                <button type="button" data-vis="private" class="vault-vis-btn px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${currentVisibility === 'private' ? 'bg-cinema-gold text-cinema-bg border-cinema-gold font-bold shadow-md' : 'bg-stone-900 text-stone-300 border-stone-700 hover:border-cinema-gold/50'}">
+                                    <i class="fa-solid fa-lock"></i>
+                                    <span>Không cho người khác xem</span>
+                                </button>
+                                <button type="button" data-vis="edit" class="vault-vis-btn px-3 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${currentVisibility === 'edit' ? 'bg-cinema-gold text-cinema-bg border-cinema-gold font-bold shadow-md' : 'bg-stone-900 text-stone-300 border-stone-700 hover:border-cinema-gold/50'}">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    <span>Cho xem và chỉnh sửa</span>
+                                </button>
+                            </div>
+                            <p id="vault-vis-hint" class="text-xs text-stone-300 bg-stone-900/80 border border-stone-800 rounded-lg px-3 py-2">
+                                ${visibilityNotes[currentVisibility]}
+                            </p>
+                        </div>
+
+                        <div class="bg-black/30 border border-stone-800 rounded-xl p-4 space-y-3">
+                            <h4 class="font-serif text-lg font-bold text-cinema-gold">1. Trang Ảnh Kỷ Niệm Ẩn</h4>
+                            <div>
+                                <label class="block text-[11px] font-mono text-stone-400 mb-1">TIÊU ĐỀ TRANG ẨN</label>
+                                <input id="my-vault-title" type="text" value="${escapeHtml(vaultObj.title)}" class="w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-stone-400 mb-1">DÒNG CHÚ THÍCH DƯỚI KHO ẢNH</label>
+                                <input id="my-vault-desc" type="text" value="${escapeHtml(vaultObj.description)}" class="w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-stone-400 mb-1.5">ẢNH TRONG KHO CỦA BẠN (${(vaultObj.photos || []).length} ẢNH)</label>
+                                <div class="grid grid-cols-4 sm:grid-cols-6 gap-2 mb-2">${photosHtml}</div>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input id="my-vault-new-url" type="text" placeholder="Thêm tên file hoặc link ảnh..." class="flex-1 px-3 py-1.5 rounded-lg bg-stone-900 border border-stone-700 text-xs text-white focus:border-cinema-gold focus:outline-none">
+                                    <button id="my-vault-add-url-btn" class="px-3 py-1.5 rounded-lg bg-cinema-gold text-cinema-bg font-bold text-xs cursor-pointer shrink-0">
+                                        <i class="fa-solid fa-plus mr-1"></i> Thêm link
+                                    </button>
+                                    <label class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs text-cinema-gold font-semibold cursor-pointer flex items-center justify-center gap-1 shrink-0">
+                                        <i class="fa-solid fa-upload"></i><span>Tải ảnh</span>
+                                        <input id="my-vault-add-file" type="file" accept="image/*" multiple class="hidden">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-black/30 border border-stone-800 rounded-xl p-4 space-y-3">
+                            <h4 class="font-serif text-lg font-bold text-cinema-gold">2. Trang Tâm Thư Về Nhóm</h4>
+                            <div>
+                                <label class="block text-[11px] font-mono text-stone-400 mb-1">TIÊU ĐỀ TÂM THƯ</label>
+                                <input id="my-vault-letter-title" type="text" value="${escapeHtml(vaultObj.letterTitle || `Tâm Thư Của ${ownerKey} Gửi Nhóm`)}" class="w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white focus:border-cinema-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-stone-400 mb-1">NỘI DUNG TÂM THƯ GỬI CẢ NHÓM</label>
+                                <textarea id="my-vault-letter-content" rows="5" placeholder="Viết tâm thư gửi đến cả nhóm..." class="w-full px-3 py-2 rounded-lg bg-stone-900 border border-stone-700 text-xs sm:text-sm text-white leading-relaxed focus:border-cinema-gold focus:outline-none">${escapeHtml(vaultObj.letterContent || '')}</textarea>
+                            </div>
+                        </div>
+                    `;
+
+                    document.getElementById('editor-switch-acc-btn').addEventListener('click', () => {
+                        closeContentEditor();
+                        setTimeout(() => openMemberLoginModal(), 260);
+                    });
+
+                    const visLabelMap = {
+                        view: "Cho người khác xem",
+                        private: "Không cho người khác xem",
+                        edit: "Cho xem và chỉnh sửa"
+                    };
+
+                    editorBody.querySelectorAll('.vault-vis-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const chosenVis = btn.dataset.vis;
+                            vaultObj.visibility = chosenVis;
+                            applyAndRefresh(`Đã đổi quyền trang ẩn của ${ownerKey}: ${visLabelMap[chosenVis]}!`);
+                            renderEditorTab();
+                        });
+                    });
+
+                    document.getElementById('my-vault-title').addEventListener('input', e => {
+                        vaultObj.title = e.target.value;
+                        applyAndRefresh();
+                    });
+
+                    document.getElementById('my-vault-desc').addEventListener('input', e => {
+                        vaultObj.description = e.target.value;
+                        applyAndRefresh();
+                    });
+
+                    document.getElementById('my-vault-letter-title').addEventListener('input', e => {
+                        vaultObj.letterTitle = e.target.value;
+                        applyAndRefresh();
+                    });
+
+                    document.getElementById('my-vault-letter-content').addEventListener('input', e => {
+                        vaultObj.letterContent = e.target.value;
+                        applyAndRefresh();
+                    });
+
+                    editorBody.querySelectorAll('.del-my-vault-photo-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            vaultObj.photos.splice(Number(btn.dataset.pidx), 1);
+                            applyAndRefresh("Đã xóa ảnh khỏi trang ẩn!");
+                            renderEditorTab();
+                        });
+                    });
+
+                    document.getElementById('my-vault-add-url-btn').addEventListener('click', () => {
+                        const val = document.getElementById('my-vault-new-url').value.trim();
+                        if (!val) return;
+                        vaultObj.photos.push(val);
+                        applyAndRefresh("Đã thêm ảnh vào trang ẩn!");
+                        renderEditorTab();
+                    });
+
+                    document.getElementById('my-vault-add-file').addEventListener('change', e => {
+                        readFilesAsDataUrls(e.target.files, dataUrl => {
+                            vaultObj.photos.push(dataUrl);
+                            applyAndRefresh("Đã tải ảnh lên trang ẩn!");
+                            renderEditorTab();
+                        });
+                    });
+                }
+            }
+
+            function openContentEditor(defaultTab = null) {
+                wasScrollingBeforeModal = isAutoScrolling;
+                stopAutoScroll();
+                editorStatusMsg.textContent = "";
+                switchEditorTab(defaultTab || activeEditorTab);
+                editorModal.classList.remove('hidden');
+                editorModal.classList.add('flex');
+                setTimeout(() => editorModal.classList.remove('opacity-0'), 10);
+            }
+
+            function closeContentEditor() {
+                editorModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    editorModal.classList.add('hidden');
+                    editorModal.classList.remove('flex');
+                    if (wasScrollingBeforeModal && coverScreen.style.display === 'none') {
+                        startAutoScroll();
+                    }
+                }, 250);
+            }
+
+            openEditorBtn.addEventListener('click', () => openContentEditor());
+            coverEditBtn.addEventListener('click', () => openContentEditor());
+            closeEditorBtn.addEventListener('click', closeContentEditor);
+            editorModal.addEventListener('click', (e) => {
+                if (e.target === editorModal) closeContentEditor();
+            });
+            editorTabButtons.forEach(btn => {
+                btn.addEventListener('click', () => switchEditorTab(btn.dataset.editorTab));
+            });
+
+            copyFullConfigBtn.addEventListener('click', () => {
+                const exportObj = {
+                    MUSIC_URL: CONFIG.MUSIC_URL,
+                    musicTitle: CONFIG.musicTitle,
+                    MEMBER_ACCOUNTS: CONFIG.MEMBER_ACCOUNTS,
+                    BI_SECRET_PIN: CONFIG.BI_SECRET_PIN,
+                    BI_SECRET_GALLERY: CONFIG.BI_SECRET_GALLERY,
+                    PHOTO_SECRET_VAULTS: CONFIG.PHOTO_SECRET_VAULTS,
+                    SECRET_VAULTS: CONFIG.SECRET_VAULTS,
+                    cover: CONFIG.cover,
+                    members: CONFIG.members,
+                    timeline: CONFIG.timeline
+                };
+                const codeStr = `const CONFIG = ${JSON.stringify(exportObj, null, 4)};`;
+                navigator.clipboard?.writeText(codeStr).then(() => {
+                    editorStatusMsg.textContent = "Đã sao chép CONFIG!";
+                }).catch(() => {
+                    editorStatusMsg.textContent = "Không thể tự động sao chép trên trình duyệt này.";
+                });
+            });
+
+            function attachCardTiltEffects() {
+                document.querySelectorAll('.tilt-card').forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = (e.clientX - rect.left) / rect.width - 0.5;
+                        const y = (e.clientY - rect.top) / rect.height - 0.5;
+                        card.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-6px)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = '';
+                    });
+                });
+            }
+
+            function recalculateLoopWidth() {
+                const firstCard = filmFramesTrack.firstElementChild;
+                const cloneStartCard = document.getElementById('loop-clone-start');
+                if (firstCard && cloneStartCard) {
+                    singleLoopWidth = cloneStartCard.offsetLeft - firstCard.offsetLeft;
+                }
+            }
+
+            window.addEventListener('resize', recalculateLoopWidth);
+
+            function shufflePolaroidStack(loopIdx, eventIdx) {
+                const event = CONFIG.timeline[eventIdx];
+                if (!event || !event.photos || event.photos.length <= 1) return;
+
+                const stackKey = `${loopIdx}-${eventIdx}`;
+                const state = polaroidStates[stackKey];
+                if (!state || state.isAnimating) return;
+
+                const stackContainer = document.getElementById(`polaroid-stack-${stackKey}`);
+                if (!stackContainer) return;
+
+                const cards = Array.from(stackContainer.querySelectorAll('.polaroid-3d-card'));
+                const total = cards.length;
+                const currentTopIdx = state.currentIndex;
+                const nextTopIdx = (currentTopIdx + 1) % total;
+
+                state.isAnimating = true;
+
+                const topCard = cards[currentTopIdx];
+                topCard.classList.add('polaroid-shuffling-out');
+
+                cards.forEach((card, idx) => {
+                    if (idx === currentTopIdx) return;
+                    const newOffset = (idx - nextTopIdx + total) % total;
+                    const styleObj = getStackTransformStyle(newOffset);
+                    card.style.transform = styleObj.transform;
+                    card.style.zIndex = styleObj.zIndex;
+                    card.style.opacity = styleObj.opacity;
+                    card.style.filter = styleObj.filter;
+                });
+
+                state.currentIndex = nextTopIdx;
+                const counterEl = document.getElementById(`stack-counter-${stackKey}`);
+                if (counterEl) {
+                    counterEl.textContent = `${nextTopIdx + 1} / ${total}`;
+                }
+
+                const dotsContainer = document.getElementById(`polaroid-dots-${stackKey}`);
+                if (dotsContainer) {
+                    const dots = dotsContainer.querySelectorAll('.polaroid-dot');
+                    dots.forEach((dot, dIdx) => {
+                        dot.className = dIdx === nextTopIdx
+                            ? 'polaroid-dot h-2 rounded-full transition-all duration-300 w-5 bg-amber-700'
+                            : 'polaroid-dot h-2 rounded-full transition-all duration-300 w-2 bg-stone-400/70';
+                    });
+                }
+
+                setTimeout(() => {
+                    topCard.classList.remove('polaroid-shuffling-out');
+                    const backOffset = total - 1;
+                    const backStyle = getStackTransformStyle(backOffset);
+                    topCard.style.transform = backStyle.transform;
+                    topCard.style.zIndex = backStyle.zIndex;
+                    topCard.style.opacity = backStyle.opacity;
+                    topCard.style.filter = backStyle.filter;
+                    state.isAnimating = false;
+                }, 680);
+            }
+
+            function updateMusicUI(playing) {
+                if (playing) {
+                    musicDiscIcon.classList.remove('paused-spin');
+                    eqVisualizer.classList.add('eq-playing');
+                    musicStatusDot.classList.replace('bg-stone-500', 'bg-emerald-400');
+                    musicStatusDot.classList.add('animate-pulse');
+                    musicStatusText.textContent = 'Đang phát nhạc';
+                } else {
+                    musicDiscIcon.classList.add('paused-spin');
+                    eqVisualizer.classList.remove('eq-playing');
+                    musicStatusDot.classList.replace('bg-emerald-400', 'bg-stone-500');
+                    musicStatusDot.classList.remove('animate-pulse');
+                    musicStatusText.textContent = 'Nhạc tạm dừng';
+                }
+            }
+
+            function playMusic() {
+                audioEl.play().then(() => {
+                    updateMusicUI(true);
+                }).catch(() => {
+                    updateMusicUI(false);
+                });
+            }
+
+            function toggleMusic() {
+                if (audioEl.paused) playMusic();
+                else {
+                    audioEl.pause();
+                    updateMusicUI(false);
+                }
+            }
+
+            audioEl.addEventListener('timeupdate', () => {
+                if (audioEl.duration) {
+                    musicSeekBar.value = (audioEl.currentTime / audioEl.duration) * 100;
+                }
+            });
+
+            musicSeekBar.addEventListener('input', () => {
+                if (audioEl.duration) {
+                    audioEl.currentTime = (musicSeekBar.value / 100) * audioEl.duration;
+                }
+            });
+
+            volumeSlider.addEventListener('input', () => {
+                const vol = Number(volumeSlider.value);
+                audioEl.volume = vol;
+                if (vol === 0) {
+                    volumeIcon.className = 'fa-solid fa-volume-xmark text-xs text-stone-400 w-3.5';
+                } else if (vol < 0.5) {
+                    volumeIcon.className = 'fa-solid fa-volume-low text-xs text-stone-400 w-3.5';
+                } else {
+                    volumeIcon.className = 'fa-solid fa-volume-high text-xs text-stone-400 w-3.5';
+                }
+            });
+
+            function startAutoScroll() {
+                if (isAutoScrolling) return;
+                recalculateLoopWidth();
+                isAutoScrolling = true;
+                autoScrollIcon.className = 'fa-solid fa-pause';
+                autoScrollLabel.textContent = 'Tạm dừng';
+
+                let lastTimestamp = null;
+
+                function step(timestamp) {
+                    if (!isAutoScrolling) return;
+                    if (lastTimestamp !== null) {
+                        const delta = (timestamp - lastTimestamp) / 1000;
+                        filmViewport.scrollLeft += scrollSpeed * delta;
+
+                        if (singleLoopWidth > 0 && filmViewport.scrollLeft >= singleLoopWidth) {
+                            filmViewport.scrollLeft -= singleLoopWidth;
+                        }
+                    }
+                    lastTimestamp = timestamp;
+                    autoScrollAnimationId = requestAnimationFrame(step);
+                }
+
+                autoScrollAnimationId = requestAnimationFrame(step);
+            }
+
+            function stopAutoScroll() {
+                isAutoScrolling = false;
+                if (autoScrollAnimationId) {
+                    cancelAnimationFrame(autoScrollAnimationId);
+                    autoScrollAnimationId = null;
+                }
+                autoScrollIcon.className = 'fa-solid fa-play';
+                autoScrollLabel.textContent = 'Chạy tiếp';
+            }
+
+            startFilmBtn.addEventListener('click', () => {
+                recalculateLoopWidth();
+                filmViewport.scrollLeft = 0;
+                playMusic();
+
+                coverScreen.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                topCinemaBar.classList.remove('opacity-0', 'pointer-events-none');
+                cinemaControls.classList.remove('opacity-0', 'pointer-events-none');
+
+                setTimeout(() => {
+                    coverScreen.style.display = 'none';
+                    startAutoScroll();
+                }, 800);
+            });
+
+            toggleMusicBtn.addEventListener('click', toggleMusic);
+
+            toggleAutoScrollBtn.addEventListener('click', () => {
+                if (isAutoScrolling) stopAutoScroll();
+                else startAutoScroll();
+            });
+
+            speedButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    scrollSpeed = Number(btn.dataset.speed);
+                    speedButtons.forEach(b => {
+                        b.className = 'speed-btn px-2.5 py-1 rounded-full text-stone-400 hover:text-white transition-colors cursor-pointer';
+                    });
+                    btn.className = 'speed-btn px-2.5 py-1 rounded-full bg-cinema-gold text-cinema-bg font-bold transition-colors cursor-pointer';
+                });
+            });
+
+            jumpButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = `section-${btn.dataset.jump}`;
+                    const targetEl = document.getElementById(targetId);
+                    if (!targetEl) return;
+                    const wasRunning = isAutoScrolling;
+                    stopAutoScroll();
+                    const targetLeft = targetEl.offsetLeft - (window.innerWidth / 2) + (targetEl.offsetWidth / 2);
+                    filmViewport.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                    if (wasRunning) {
+                        setTimeout(() => startAutoScroll(), 850);
+                    }
+                });
+            });
+
+            function replayFromStart() {
+                stopAutoScroll();
+                filmViewport.scrollTo({ left: 0, behavior: 'smooth' });
+                setTimeout(() => {
+                    if (audioEl.paused) playMusic();
+                    startAutoScroll();
+                }, 700);
+            }
+
+            replayBtn.addEventListener('click', replayFromStart);
+
+            function resetPinModalAppearance() {
+                pinBox.classList.remove('vault-unlocking', 'shake-error');
+                pinLockIcon.className = 'fa-solid fa-lock';
+                pinLockIconWrap.className = 'w-12 h-12 mx-auto mb-3 rounded-full bg-cinema-gold/15 border border-cinema-gold/40 flex items-center justify-center text-cinema-gold text-xl transition-all duration-300';
+            }
+
+            function renderVaultLetterView() {
+                if (!activeVaultData || !activeVaultData.gallery) return;
+                const gal = activeVaultData.gallery;
+                const ownerKey = activeVaultData.ownerKey || "";
+                const allowEdit = canEditVault(activeVaultData);
+
+                letterViewTitle.textContent = gal.letterTitle || `Tâm Thư Của ${ownerKey} Gửi Nhóm`;
+                letterContentDisplay.textContent = gal.letterContent || "Chưa có dòng tâm thư nào được viết ở đây...";
+                letterSignatureDisplay.textContent = `— ${ownerKey} —`;
+
+                letterReadBox.classList.remove('hidden');
+                letterEditBox.classList.add('hidden');
+
+                if (allowEdit) {
+                    toggleEditLetterBtn.classList.remove('hidden');
+                    toggleEditLetterBtn.classList.add('inline-flex');
+                } else {
+                    toggleEditLetterBtn.classList.add('hidden');
+                    toggleEditLetterBtn.classList.remove('inline-flex');
+                }
+            }
+
+            function switchVaultSubpage(pageName) {
+                currentVaultSubpage = pageName;
+                if (pageName === 'letter') {
+                    vaultPagePhotosBtn.className = 'px-3.5 py-1.5 rounded-full text-stone-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer';
+                    vaultPageLetterBtn.className = 'px-3.5 py-1.5 rounded-full bg-cinema-gold text-cinema-bg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer';
+
+                    modalPhotosView.classList.add('hidden');
+                    modalPrevBtn.classList.add('hidden');
+                    modalPrevBtn.classList.remove('flex');
+                    modalNextBtn.classList.add('hidden');
+                    modalNextBtn.classList.remove('flex');
+
+                    modalLetterView.classList.remove('hidden');
+                    modalLetterView.classList.add('flex');
+                    renderVaultLetterView();
+                } else {
+                    vaultPagePhotosBtn.className = 'px-3.5 py-1.5 rounded-full bg-cinema-gold text-cinema-bg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer';
+                    vaultPageLetterBtn.className = 'px-3.5 py-1.5 rounded-full text-stone-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer';
+
+                    modalLetterView.classList.add('hidden');
+                    modalLetterView.classList.remove('flex');
+                    modalPhotosView.classList.remove('hidden');
+                    updateModalGalleryView(false);
+                }
+            }
+
+            vaultPagePhotosBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                switchVaultSubpage('photos');
+            });
+
+            vaultPageLetterBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                switchVaultSubpage('letter');
+            });
+
+            toggleEditLetterBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!activeVaultData || !canEditVault(activeVaultData)) return;
+                const gal = activeVaultData.gallery;
+                letterTitleInput.value = gal.letterTitle || `Tâm Thư Của ${activeVaultData.ownerKey} Gửi Nhóm`;
+                letterBodyInput.value = gal.letterContent || "";
+                letterReadBox.classList.add('hidden');
+                letterEditBox.classList.remove('hidden');
+                letterBodyInput.focus();
+            });
+
+            cancelEditLetterBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                renderVaultLetterView();
+            });
+
+            saveLetterBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!activeVaultData || !canEditVault(activeVaultData)) return;
+                activeVaultData.gallery.letterTitle = letterTitleInput.value.trim() || `Tâm Thư Của ${activeVaultData.ownerKey} Gửi Nhóm`;
+                activeVaultData.gallery.letterContent = letterBodyInput.value;
+                saveFullConfig("Đã lưu tâm thư gửi nhóm!");
+                renderVaultLetterView();
+            });
+
+            vaultOwnerQuickEditBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const ownerKey = activeVaultData?.ownerKey;
+                closeLightbox();
+                setTimeout(() => {
+                    if (ownerKey && !isOwnerOfVault(ownerKey)) {
+                        openMemberLoginModal();
+                    } else {
+                        openContentEditor('vaults');
+                    }
+                }, 310);
+            });
+
+            function launchVaultGallery(vaultData, preserveScrollState = false) {
+                activeVaultData = vaultData;
+                const secret = vaultData.gallery;
+                const secretPhotos = (secret && Array.isArray(secret.photos) && secret.photos.length > 0)
+                    ? secret.photos.map(normalizePath)
+                    : [FALLBACK_IMG];
+                openModalWithGallery(
+                    secretPhotos,
+                    0,
+                    secret?.badge || "GÓC BÍ MẬT • VIP VAULT",
+                    secret?.title || vaultData.heading || "Kho Lưu Trữ Cá Nhân",
+                    secret?.description || "Những khoảnh khắc bí mật được lưu giữ.",
+                    preserveScrollState,
+                    true,
+                    vaultData
+                );
+            }
+
+            function triggerVaultAccess(vaultData, preserveScrollState = false) {
+                if (!vaultData) return;
+                activeVaultData = vaultData;
+                if (!preserveScrollState) {
+                    wasScrollingBeforeModal = isAutoScrolling;
+                }
+                stopAutoScroll();
+
+                // Chủ tài khoản hoặc chế độ mở ("view" / "edit") hoặc không có PIN thì mở ngay
+                if (vaultData.isMemberVault && isOwnerOfVault(vaultData.ownerKey)) {
+                    launchVaultGallery(vaultData, true);
+                    return;
+                }
+
+                if (vaultData.visibility !== "private" || vaultData.pin === "") {
+                    launchVaultGallery(vaultData, true);
+                    return;
+                }
+
+                resetPinModalAppearance();
+                pinModalHeading.textContent = vaultData.heading || "Góc Bí Mật";
+                pinInput.value = "";
+                pinError.textContent = "";
+                pinModal.classList.remove('hidden');
+                pinModal.classList.add('flex');
+                setTimeout(() => {
+                    pinModal.classList.remove('opacity-0');
+                    pinInput.focus();
+                }, 10);
+            }
+
+            function openPinModal(nickname) {
+                const vaultData = getSecretVaultData(nickname);
+                triggerVaultAccess(vaultData, false);
+            }
+
+            function closePinModal(resumeIfNeeded = true) {
+                pinModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    pinModal.classList.add('hidden');
+                    pinModal.classList.remove('flex');
+                    resetPinModalAppearance();
+                    if (resumeIfNeeded && wasScrollingBeforeModal) {
+                        startAutoScroll();
+                    }
+                }, 250);
+            }
+
+            function verifyPinAndOpenGallery() {
+                if (!activeVaultData) return;
+
+                const entered = pinInput.value.trim();
+                const expected = activeVaultData.pin;
+
+                if (expected === "" || entered === expected) {
+                    pinError.textContent = "";
+                    pinLockIcon.className = 'fa-solid fa-lock-open';
+                    pinLockIconWrap.className = 'w-12 h-12 mx-auto mb-3 rounded-full bg-cinema-gold text-cinema-bg border border-yellow-300 flex items-center justify-center text-xl shadow-[0_0_25px_rgba(229,169,60,0.9)] scale-110 transition-all duration-300';
+                    pinBox.classList.add('vault-unlocking');
+
+                    setTimeout(() => {
+                        closePinModal(false);
+                        launchVaultGallery(activeVaultData, true);
+                    }, 480);
+                } else {
+                    pinError.textContent = "Mã PIN chưa đúng, thử lại nhé!";
+                    pinInput.value = "";
+                    pinInput.focus();
+                    pinBox.classList.remove('shake-error');
+                    void pinBox.offsetWidth;
+                    pinBox.classList.add('shake-error');
+                }
+            }
+
+            pinSubmitBtn.addEventListener('click', verifyPinAndOpenGallery);
+            closePinBtn.addEventListener('click', () => closePinModal(true));
+            pinModal.addEventListener('click', (e) => {
+                if (e.target === pinModal) closePinModal(true);
+            });
+            pinInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    verifyPinAndOpenGallery();
+                } else if (e.key === 'Escape') {
+                    closePinModal(true);
+                }
+            });
+
+            let isDragging = false;
+            let startX = 0;
+            let scrollStart = 0;
+            let hasDraggedMoved = false;
+
+            filmViewport.addEventListener('mousedown', (e) => {
+                if (e.target.closest('button') || e.target.closest('input')) return;
+                isDragging = true;
+                hasDraggedMoved = false;
+                startX = e.pageX - filmViewport.offsetLeft;
+                scrollStart = filmViewport.scrollLeft;
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            filmViewport.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const x = e.pageX - filmViewport.offsetLeft;
+                const diff = x - startX;
+                if (Math.abs(diff) > 6) {
+                    hasDraggedMoved = true;
+                    stopAutoScroll();
+                    e.preventDefault();
+                    filmViewport.scrollLeft = scrollStart - diff * 1.35;
+                }
+            });
+
+            filmFramesTrack.addEventListener('click', (e) => {
+                if (hasDraggedMoved) {
+                    hasDraggedMoved = false;
+                    return;
+                }
+
+                const secretTrigger = e.target.closest('.secret-vault-trigger');
+                if (secretTrigger) {
+                    e.stopPropagation();
+                    const nickname = secretTrigger.dataset.nickname;
+                    openPinModal(nickname);
+                    return;
+                }
+
+                const memberTrigger = e.target.closest('.member-zoom-trigger');
+                if (memberTrigger) {
+                    const memberIdx = Number(memberTrigger.dataset.memberIdx);
+                    const member = CONFIG.members[memberIdx];
+                    if (member) {
+                        openModalWithGallery(
+                            [normalizePath(member.photo)],
+                            0,
+                            member.nickname,
+                            member.name,
+                            member.quote
+                        );
+                    }
+                    return;
+                }
+
+                const eventZoomBtn = e.target.closest('.event-zoom-btn');
+                if (eventZoomBtn) {
+                    const loopIdx = Number(eventZoomBtn.dataset.loopIdx);
+                    const eventIdx = Number(eventZoomBtn.dataset.eventIdx);
+                    const event = CONFIG.timeline[eventIdx];
+                    if (event) {
+                        const stackKey = `${loopIdx}-${eventIdx}`;
+                        const startIdx = polaroidStates[stackKey] ? polaroidStates[stackKey].currentIndex : 0;
+                        openModalWithGallery(
+                            event.photos.map(normalizePath),
+                            startIdx,
+                            event.date,
+                            event.title,
+                            event.description
+                        );
+                    }
+                    return;
+                }
+
+                const polaroidStage = e.target.closest('.polaroid-3d-stage');
+                if (polaroidStage) {
+                    const loopIdx = Number(polaroidStage.dataset.loopIdx);
+                    const eventIdx = Number(polaroidStage.dataset.eventIdx);
+                    shufflePolaroidStack(loopIdx, eventIdx);
+                }
+            });
+
+            filmViewport.addEventListener('wheel', (e) => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    stopAutoScroll();
+                    filmViewport.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+
+            filmViewport.addEventListener('touchstart', (e) => {
+                if (!e.target.closest('.polaroid-3d-stage') && !e.target.closest('.member-zoom-trigger') && !e.target.closest('.secret-vault-trigger')) {
+                    stopAutoScroll();
+                }
+            }, { passive: true });
+
+            function updateCenterSpotlight() {
+                const centerX = window.innerWidth / 2;
+                const cards = filmFramesTrack.querySelectorAll('.film-frame-card');
+                cards.forEach(card => {
+                    const rect = card.getBoundingClientRect();
+                    if (rect.left <= centerX && rect.right >= centerX) {
+                        card.classList.add('is-centered');
+                        const sceneName = card.getAttribute('data-scene');
+                        if (sceneName) {
+                            currentSceneIndicator.textContent = `ĐANG CHIẾU: ${sceneName}`;
+                        }
+                    } else {
+                        card.classList.remove('is-centered');
+                    }
+                });
+            }
+
+            filmViewport.addEventListener('scroll', () => {
+                if (singleLoopWidth > 0) {
+                    if (!isAutoScrolling && filmViewport.scrollLeft >= singleLoopWidth) {
+                        filmViewport.scrollLeft -= singleLoopWidth;
+                    }
+                    const loopProgress = (filmViewport.scrollLeft % singleLoopWidth) / singleLoopWidth;
+                    const pct = Math.min(100, Math.max(0, Math.round(loopProgress * 100)));
+                    scrollPercentText.textContent = `${pct}%`;
+                }
+                updateCenterSpotlight();
+            }, { passive: true });
+
+            modalImg.addEventListener('click', (e) => {
+                if (isSecretVaultMode) return;
+                const currentPhoto = currentModalPhotos[currentModalIndex];
+                const photoVault = getPhotoSecretVaultData(currentPhoto);
+                if (!photoVault) return;
+
+                e.stopPropagation();
+                photoModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    photoModal.classList.add('hidden');
+                    photoModal.classList.remove('flex', 'secret-vault-backdrop');
+                    triggerVaultAccess(photoVault, true);
+                }, 220);
+            });
+
+            function renderModalThumbnails() {
+                if (currentModalPhotos.length <= 1) {
+                    modalThumbnails.classList.add('hidden');
+                    modalThumbnails.classList.remove('flex');
+                    return;
+                }
+                modalThumbnails.classList.remove('hidden');
+                modalThumbnails.classList.add('flex');
+                modalThumbnails.innerHTML = currentModalPhotos.map((src, idx) => {
+                    const isActive = idx === currentModalIndex;
+                    return `
+                        <button data-thumb-idx="${idx}" class="modal-thumb-btn relative w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${isActive ? 'border-cinema-gold scale-110 shadow-[0_0_15px_rgba(229,169,60,0.75)]' : 'border-white/25 opacity-55 hover:opacity-90'}">
+                            <img src="${src}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover pointer-events-none">
+                            <span class="absolute bottom-0 right-0 bg-black/75 text-[9px] font-mono text-white px-1">${idx + 1}</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            modalThumbnails.addEventListener('click', (e) => {
+                const btn = e.target.closest('.modal-thumb-btn');
+                if (!btn) return;
+                e.stopPropagation();
+                currentModalIndex = Number(btn.dataset.thumbIdx);
+                updateModalGalleryView(true);
+            });
+
+            function updateModalGalleryView(animateSwap = false) {
+                if (!currentModalPhotos.length) return;
+
+                if (animateSwap || isSecretVaultMode) {
+                    modalImg.classList.remove('secret-photo-animate');
+                    void modalImg.offsetWidth;
+                    modalImg.classList.add('secret-photo-animate');
+                }
+
+                const currentSrc = currentModalPhotos[currentModalIndex];
+                modalImg.src = currentSrc;
+                modalImg.onerror = () => { modalImg.src = FALLBACK_IMG; };
+
+                const hasHiddenPhotoVault = !isSecretVaultMode && Boolean(getPhotoSecretVaultData(currentSrc));
+                if (hasHiddenPhotoVault) {
+                    modalImg.classList.add('cursor-pointer');
+                } else {
+                    modalImg.classList.remove('cursor-pointer');
+                }
+
+                if (currentModalPhotos.length > 1 && currentVaultSubpage === 'photos') {
+                    modalCounter.textContent = `${currentModalIndex + 1} / ${currentModalPhotos.length}`;
+                    modalCounter.classList.remove('hidden');
+                    modalPrevBtn.classList.remove('hidden');
+                    modalPrevBtn.classList.add('flex');
+                    modalNextBtn.classList.remove('hidden');
+                    modalNextBtn.classList.add('flex');
+                } else {
+                    modalCounter.classList.add('hidden');
+                    modalPrevBtn.classList.add('hidden');
+                    modalPrevBtn.classList.remove('flex');
+                    modalNextBtn.classList.add('hidden');
+                    modalNextBtn.classList.remove('flex');
+                }
+
+                renderModalThumbnails();
+            }
+
+            function openModalWithGallery(photos, startIndex, badge, title, desc, preserveScrollState = false, secretMode = false, vaultData = null) {
+                if (!preserveScrollState) {
+                    wasScrollingBeforeModal = isAutoScrolling;
+                }
+                stopAutoScroll();
+
+                isSecretVaultMode = secretMode;
+                currentModalPhotos = photos;
+                currentModalIndex = startIndex;
+                currentVaultSubpage = 'photos';
+
+                modalLetterView.classList.add('hidden');
+                modalLetterView.classList.remove('flex');
+                modalPhotosView.classList.remove('hidden');
+
+                if (secretMode) {
+                    photoModal.classList.add('secret-vault-backdrop');
+                    modalImg.classList.add('border-cinema-gold', 'shadow-[0_0_50px_rgba(229,169,60,0.4)]');
+                    modalImg.classList.remove('border-cinema-paper');
+                    modalBadge.innerHTML = `<i class="fa-solid fa-crown text-[11px]"></i> <span>${badge}</span>`;
+
+                    if (vaultData && vaultData.isMemberVault) {
+                        vaultSubpageBar.classList.remove('hidden');
+                        vaultSubpageBar.classList.add('flex');
+                        vaultPagePhotosBtn.className = 'px-3.5 py-1.5 rounded-full bg-cinema-gold text-cinema-bg font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer';
+                        vaultPageLetterBtn.className = 'px-3.5 py-1.5 rounded-full text-stone-300 hover:text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer';
+
+                        if (isOwnerOfVault(vaultData.ownerKey)) {
+                            vaultOwnerQuickEditBtn.classList.remove('hidden');
+                            vaultOwnerQuickEditBtn.classList.add('inline-flex');
+                            vaultQuickEditLabel.textContent = "Chỉnh sửa trang ẩn của tôi";
+                        } else if (getVaultVisibility(vaultData.ownerKey) === "edit") {
+                            vaultOwnerQuickEditBtn.classList.remove('hidden');
+                            vaultOwnerQuickEditBtn.classList.add('inline-flex');
+                            vaultQuickEditLabel.textContent = `Đăng nhập ${vaultData.ownerKey} để sửa kho & quyền`;
+                        } else {
+                            vaultOwnerQuickEditBtn.classList.add('hidden');
+                            vaultOwnerQuickEditBtn.classList.remove('inline-flex');
+                        }
+                    } else {
+                        vaultSubpageBar.classList.add('hidden');
+                        vaultSubpageBar.classList.remove('flex');
+                        vaultOwnerQuickEditBtn.classList.add('hidden');
+                        vaultOwnerQuickEditBtn.classList.remove('inline-flex');
+                    }
+                } else {
+                    photoModal.classList.remove('secret-vault-backdrop');
+                    modalImg.classList.remove('border-cinema-gold', 'shadow-[0_0_50px_rgba(229,169,60,0.4)]');
+                    modalImg.classList.add('border-cinema-paper');
+                    modalBadge.textContent = badge;
+                    vaultSubpageBar.classList.add('hidden');
+                    vaultSubpageBar.classList.remove('flex');
+                    vaultOwnerQuickEditBtn.classList.add('hidden');
+                    vaultOwnerQuickEditBtn.classList.remove('inline-flex');
+                }
+
+                modalTitle.textContent = title;
+                modalDesc.textContent = `"${desc}"`;
+                updateModalGalleryView(secretMode);
+
+                photoModal.classList.remove('hidden');
+                photoModal.classList.add('flex');
+                setTimeout(() => photoModal.classList.remove('opacity-0'), 10);
+            }
+
+            modalPrevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentModalPhotos.length <= 1) return;
+                currentModalIndex = (currentModalIndex - 1 + currentModalPhotos.length) % currentModalPhotos.length;
+                updateModalGalleryView(true);
+            });
+
+            modalNextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (currentModalPhotos.length <= 1) return;
+                currentModalIndex = (currentModalIndex + 1) % currentModalPhotos.length;
+                updateModalGalleryView(true);
+            });
+
+            function closeLightbox() {
+                photoModal.classList.add('opacity-0');
+                setTimeout(() => {
+                    photoModal.classList.add('hidden');
+                    photoModal.classList.remove('flex', 'secret-vault-backdrop');
+                    vaultSubpageBar.classList.add('hidden');
+                    vaultSubpageBar.classList.remove('flex');
+                    isSecretVaultMode = false;
+                    if (wasScrollingBeforeModal && coverScreen.style.display === 'none') {
+                        startAutoScroll();
+                    }
+                }, 300);
+            }
+
+            closeModalBtn.addEventListener('click', closeLightbox);
+            photoModal.addEventListener('click', (e) => {
+                if (e.target === photoModal) closeLightbox();
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (!memberLoginModal.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeMemberLoginModal(true);
+                    return;
+                }
+                if (!editorModal.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeContentEditor();
+                    return;
+                }
+                if (!pinModal.classList.contains('hidden')) return;
+
+                if (!photoModal.classList.contains('hidden')) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (currentVaultSubpage === 'photos') {
+                        if (e.key === 'ArrowLeft' && currentModalPhotos.length > 1) {
+                            currentModalIndex = (currentModalIndex - 1 + currentModalPhotos.length) % currentModalPhotos.length;
+                            updateModalGalleryView(true);
+                        }
+                        if (e.key === 'ArrowRight' && currentModalPhotos.length > 1) {
+                            currentModalIndex = (currentModalIndex + 1) % currentModalPhotos.length;
+                            updateModalGalleryView(true);
+                        }
+                    }
+                    return;
+                }
+
+                if (coverScreen.style.display === 'none') {
+                    if (e.code === 'Space') {
+                        e.preventDefault();
+                        if (isAutoScrolling) stopAutoScroll();
+                        else startAutoScroll();
+                    } else if (e.key === 'ArrowRight') {
+                        stopAutoScroll();
+                        filmViewport.scrollBy({ left: 320, behavior: 'smooth' });
+                    } else if (e.key === 'ArrowLeft') {
+                        stopAutoScroll();
+                        filmViewport.scrollBy({ left: -320, behavior: 'smooth' });
+                    }
+                }
+            });
+
+            loadFullConfig();
+            spawnDustParticles();
+            buildHorizontalFilmStrip(false);
+            connectFirebaseRealtimeSync();
+        });
+    </script>
+</body>
+</html>
